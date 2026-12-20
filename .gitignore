@@ -1,0 +1,15 @@
+# 本地配置、凭据及临时工作副本
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.codex/
+.claude/
+.idea/
+.vscode/
