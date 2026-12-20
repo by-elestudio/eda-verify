@@ -1,0 +1,13 @@
+# Keep the exported EDA streams and file fingerprints identical on all platforms.
+*.eprj3 -text
+*.esch2 -text
+*.ecfg  -text
+*.epcb2 -text
+*.epan2 -text
+*.pdf binary
+*.png binary
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sha256 text eol=lf
