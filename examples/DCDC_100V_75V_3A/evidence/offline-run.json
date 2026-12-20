@@ -1,0 +1,64 @@
+{
+  "utc_date": "2026-12-20",
+  "source_commit": "a852707f823356da1a2a49a590479457968b9a09",
+  "platform": "Windows",
+  "python": "3.11.1",
+  "files_sha256": {
+    "check.py": "e3a8e8ad3bd5224e61d686b4d48cd92949243b2999559bf30632b8cbc83633b6",
+    "netlist.csv": "89c6734623c81c0f216c42e851786130bbb7791dd2de3c5562d475c62409d0d2",
+    "review-2026-12-18.json": "50003cbd7746611b89ced0f7223df051594990432c2996acc318c0688c50c9d6",
+    "routing.csv": "8e444bef69cc682dfbb6fb08a8735778fe189d47cce0e8cad07bf744eb14dcb1",
+    "zones.csv": "d0f0035a83ed1e93d7498b331fb2b8a47c8a58626ab178f50d828bd252c533c0",
+    "test_faults.py": "3b390d9c0b91e167a016dcdf2401a35dfd400bbdb222e30a33680774151fcb2b"
+  },
+  "tests": [
+    {
+      "command": "python examples/DCDC_100V_75V_3A/check.py files",
+      "exit_code": 0,
+      "output": [
+        "PASS files: 5 source files match archived SHA-256 and project links"
+      ]
+    },
+    {
+      "command": "python examples/DCDC_100V_75V_3A/check.py zones",
+      "exit_code": 0,
+      "output": [
+        "PASS zones: 9 zones / 158 designators / 161 symbol units"
+      ]
+    },
+    {
+      "command": "python examples/DCDC_100V_75V_3A/check.py nets",
+      "exit_code": 0,
+      "output": [
+        "PASS nets: 76 nets / 414 assigned pads / 34 unassigned pads"
+      ]
+    },
+    {
+      "command": "python examples/DCDC_100V_75V_3A/check.py layers",
+      "exit_code": 0,
+      "output": [
+        "PASS layers: 1005 raw lines / 1004 routed (538 top + 466 bottom) / 208 vias / 24 pours; 1 known off-board VIN"
+      ]
+    },
+    {
+      "command": "python examples/DCDC_100V_75V_3A/check.py all",
+      "exit_code": 0,
+      "output": [
+        "PASS files: 5 source files match archived SHA-256 and project links",
+        "PASS zones: 9 zones / 158 designators / 161 symbol units",
+        "PASS nets: 76 nets / 414 assigned pads / 34 unassigned pads",
+        "PASS layers: 1005 raw lines / 1004 routed (538 top + 466 bottom) / 208 vias / 24 pours; 1 known off-board VIN"
+      ]
+    },
+    {
+      "command": "python examples/DCDC_100V_75V_3A/test_faults.py",
+      "exit_code": 0,
+      "output": [
+        "DETECTED zones: FAIL zones: B7: title",
+        "DETECTED nets: FAIL nets: GND PCB pads: missing=[], extra=['J3.2'] | SWDIO PCB pads: missing=['J3.2'], extra=[]",
+        "DETECTED layers: FAIL layers: SWA: layer 1 length differs by 0.091747 mm",
+        "PASS: 3/3 injected changes detected on temporary copies"
+      ]
+    }
+  ]
+}

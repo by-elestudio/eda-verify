@@ -1,0 +1,83 @@
+{
+  "工程": "DCDC_100V_75V_3A",
+  "板卡": "Board1 / PCB1",
+  "原理图": "单向四开关 DC-DC / 100V 至 75V 3A / REV A.2",
+  "编辑器": "嘉立创 EDA 专业版 4.1.126",
+  "复核日期": "2026-12-18",
+  "板框中心线_mm": [
+    99.5,
+    97.5
+  ],
+  "设计规则检查": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1797571312869,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "飞线": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "一致性": {
+    "位号数": 158,
+    "正面": 95,
+    "背面": 63,
+    "更改元件": [
+      "R11"
+    ],
+    "向下移动_mm": 0.7,
+    "核对引脚": 448,
+    "引脚网络变化": 0,
+    "对比逐脚表扣除位移后最大坐标差_mm": 0.0017112568480611144,
+    "原理图修改": false,
+    "规则修改": false,
+    "自动布线": false,
+    "人工分组": 39,
+    "指定段数": 1008,
+    "编辑器回读段数": 1004,
+    "GND过孔": 127
+  },
+  "交付版本文件指纹": {
+    "DCDC_100V_75V_3A.eprj3": "ac91407aadd470d49b83bb0025054f7d0033183444b86e8baeac38d0a0922910",
+    "sch/单向四开关 DC-DC/100V 至 75V 3A.esch2": "0f5edb4c962d10ef5186dbe07a7abbfff57d3e4e2e65c656b329316892854567",
+    "pcb/PCB1.epcb2": "d523b77c2dfb03c3f2d5ed9a9197849719206b28c284b4ffd72048122dca0ce4",
+    "sch/单向四开关 DC-DC/单向四开关 DC-DC.ecfg": "333d8fef649395706b3a4a269c6114c19cb23349ac15417662d968216347e2c3",
+    "panel/Panel1.epan2": "0d35b3a03e4e45b843cee5d74f4d3a6e1ed253959873aad17353b466e983e28f"
+  }
+}

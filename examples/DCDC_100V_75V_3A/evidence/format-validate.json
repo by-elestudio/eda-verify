@@ -1,0 +1,151 @@
+{
+  "utc_date": "2026-12-20",
+  "validator": "JLCEDA Pro 4.1.126.e878aa07",
+  "command": "lceda-pro format validate --file <path>",
+  "results": [
+    {
+      "path": "panel/Panel1.epan2",
+      "exit_code": 0,
+      "ok": true,
+      "value.ok": true,
+      "summary": {
+        "error": 0,
+        "warning": 0,
+        "info": 0,
+        "byCode": {}
+      },
+      "problems": []
+    },
+    {
+      "path": "pcb/PCB1.epcb2",
+      "exit_code": 0,
+      "ok": true,
+      "value.ok": false,
+      "summary": {
+        "error": 4,
+        "warning": 2,
+        "info": 1,
+        "byCode": {
+          "SCHEMA_REQUIRED": 4,
+          "REF_DANGLING": 2,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": [
+        {
+          "severity": "error",
+          "code": "SCHEMA_REQUIRED",
+          "type": "PREFERENCE",
+          "field": "preferenceConfig",
+          "fileLine": 4479,
+          "id": "PREFERENCE",
+          "message": "缺少必填字段 \"preferenceConfig\""
+        },
+        {
+          "severity": "error",
+          "code": "SCHEMA_REQUIRED",
+          "type": "PRIMITIVE",
+          "field": "display",
+          "fileLine": 4484,
+          "id": "[\"PRIMITIVE\",\"DRC\",0]",
+          "message": "缺少必填字段 \"display\""
+        },
+        {
+          "severity": "error",
+          "code": "SCHEMA_REQUIRED",
+          "type": "PRIMITIVE",
+          "field": "display",
+          "fileLine": 4485,
+          "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]",
+          "message": "缺少必填字段 \"display\""
+        },
+        {
+          "severity": "error",
+          "code": "SCHEMA_REQUIRED",
+          "type": "PRIMITIVE",
+          "field": "display",
+          "fileLine": 4486,
+          "id": "[\"PRIMITIVE\",\"PARTITION\",0]",
+          "message": "缺少必填字段 \"display\""
+        },
+        {
+          "severity": "warning",
+          "code": "REF_DANGLING",
+          "type": "POURED",
+          "field": "id[1]",
+          "fileLine": 7842,
+          "id": "[\"POURED\",\"36e8072a345720a5\"]",
+          "message": "POURED 的父覆铜 \"36e8072a345720a5\" 不存在或不是 POUR"
+        },
+        {
+          "severity": "warning",
+          "code": "REF_DANGLING",
+          "type": "POURED",
+          "field": "id[1]",
+          "fileLine": 7843,
+          "id": "[\"POURED\",\"95721fd03f3b8566\"]",
+          "message": "POURED 的父覆铜 \"95721fd03f3b8566\" 不存在或不是 POUR"
+        },
+        {
+          "severity": "info",
+          "code": "REF_UNVERIFIABLE",
+          "type": "META",
+          "field": "board",
+          "fileLine": 4347,
+          "id": "META",
+          "message": "META.board=\"49a581e238807237\" 指向工程内另一份文档；本文件不含该文档，无法校验"
+        }
+      ]
+    },
+    {
+      "path": "sch/单向四开关 DC-DC/100V 至 75V 3A.esch2",
+      "exit_code": 0,
+      "ok": true,
+      "value.ok": true,
+      "summary": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": [
+        {
+          "severity": "info",
+          "code": "REF_UNVERIFIABLE",
+          "type": "META",
+          "field": "schematic",
+          "fileLine": 4403,
+          "id": "META",
+          "message": "META.schematic=\"b13dc738327fb77e\" 指向工程内另一份文档；本文件不含该文档，无法校验"
+        }
+      ]
+    },
+    {
+      "path": "sch/单向四开关 DC-DC/单向四开关 DC-DC.ecfg",
+      "exit_code": 0,
+      "ok": true,
+      "value.ok": true,
+      "summary": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": [
+        {
+          "severity": "info",
+          "code": "REF_UNVERIFIABLE",
+          "type": "META",
+          "field": "board",
+          "fileLine": 2,
+          "id": "META",
+          "message": "META.board=\"49a581e238807237\" 指向工程内另一份文档；本文件不含该文档，无法校验"
+        }
+      ]
+    }
+  ]
+}
