@@ -27,7 +27,9 @@
 
 ## 模型运行记录
 
-当前已验证厂商数为 **0**。优先验证 OpenAI 和 DeepSeek，其他计划厂商包括 Google、Alibaba、ByteDance。只有实际运行且证据完整的厂商才计入。
+**原工程绘制来源**　作者说明[首块四开关 DC-DC 板](../examples/DCDC_100V_75V_3A/README.md#绘制来源)由 ChatGPT 6.3 Astra 绘制。这里沿用作者给出的名称，尚未通过原始运行记录核实正式模型标识。
+
+**参赛 Skill 复测**　当前具备完整复现记录的厂商数为 **0**。首板绘制说明和离线 Python 测试均不计入该数。优先复测 OpenAI 和 DeepSeek，其他计划厂商包括 Google、Alibaba、ByteDance。
 
 每次验证先记录 `git rev-parse HEAD` 的结果，固定相同的输入、任务、权限和通过条件。建议按以下表格记录每次运行，附去除密钥、个人路径和隐私信息后的原始日志。模型不支持的操作应注明限制。
 

@@ -12,6 +12,8 @@
 
 ## 首个案例 · 单向四开关 DC-DC
 
+据项目作者说明，本板由 **ChatGPT 6.3 Astra** 绘制。该标注记录原工程的绘制来源，[参赛 Skill 的模型复测](docs/submission.md#模型运行记录)另行记录。
+
 | [正面装配渲染](examples/DCDC_100V_75V_3A/preview/front.png) | [背面装配渲染](examples/DCDC_100V_75V_3A/preview/back.png) |
 | :---: | :---: |
 | ![REV A.2 正面，输入端子在左、输出端子在右](examples/DCDC_100V_75V_3A/preview/front.png) | ![REV A.2 背面，驱动器 U5 与 U3 位于上方](examples/DCDC_100V_75V_3A/preview/back.png) |
@@ -60,7 +62,7 @@ python examples/DCDC_100V_75V_3A/test_faults.py
 | 原理图分区与跨区整合 | 比对框、标题、器件原点和网名 | 独立推导接线、完整图面复核 |
 | PCB 分区布局与分类走线 | 对照器件面别、分层线长、过孔和覆铜统计 | 验证布局、通道、跨层回流和逐段执行过程 |
 | 独立监管与局部修正 | 临时副本上检测三类差异 | 授权修改、回读、邻区复验及回退 |
-| 多模型兼容 | 暂无模型实测记录 | 固定同一提交及输入，记录厂商、模型版本、命令和实际输出 |
+| 多模型兼容 | 已记录首板绘制来源，尚缺 Skill 复测记录 | 固定同一提交及输入，记录厂商、模型版本、命令和实际输出 |
 
 完整的判定标准、证据及缺口见[目标验收表](ACCEPTANCE.md)。[参赛说明与复现记录](docs/submission.md)列出模型验证及演示视频的交付要求。
 
