@@ -1,0 +1,4 @@
+interface:
+  display_name: "硬件设计监管"
+  short_description: "核对原理图截图，审查电路，估算成本，生成固件指导与 PCB 准入报告"
+  default_prompt: "使用 $hardware-supervisor 监管当前工程，先展示真实原理图截图让我确认，再进行完整审查。"

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BGA · 球阵分区复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#182d3a;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1340px;margin:auto;padding:26px 34px 32px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.03em}h2{font-size:16px}h3{font-size:21px}small,.sub{font-size:12px;color:#516875}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbd6db;padding:7px 12px;border-radius:7px;min-height:36px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#16786d}button.on{color:white;background:#145d58;border-color:#145d58}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da9f38}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.section{background:#fff;border:1px solid #d6dfe4;border-radius:14px;overflow:hidden}.pad{padding:17px 20px}.flow{margin-top:16px}
+.tag{font-size:12px;font-weight:650;letter-spacing:.05em;color:#116558;background:#d8eee8;padding:4px 9px;border-radius:5px}.warn{background:#fff0df;color:#97400f}.note{color:#566b78;overflow-wrap:anywhere}
+#caption{max-width:690px;font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,31%);align-items:start;gap:16px}
+.board{background:#102430;color:#d6e3e9}.board .row{padding:12px 18px}.board .row:first-child{border-bottom:1px solid #304652}.board button{background:#213d49;border-color:#425b67;color:white;min-width:30px;min-height:29px;padding:3px 10px}
+#port{height:clamp(370px,51vh,580px);background-image:radial-gradient(#274351 1px,transparent 1px);background-size:18px 18px;overflow:auto}svg{display:block;user-select:none}svg text{font-family:Consolas,monospace;font-weight:700;pointer-events:none}.pin{cursor:pointer}.pin:focus{outline:none}.pin:focus circle,.pin:hover circle{stroke:#fff;stroke-width:2}
+#count{font:13px Consolas,monospace;color:#c2d5de}#legend{display:flex;flex-wrap:wrap;gap:7px;max-height:156px;overflow:auto}#legend button{font-size:12px;display:flex;align-items:center;gap:7px;overflow-wrap:anywhere;min-height:29px;padding:4px 10px}i{display:inline-block;width:11px;height:11px;flex-shrink:0;border-radius:50%;border:1px solid #1631433d}
+#picked{padding-bottom:14px;border-bottom:1px solid #e1e7ea}#picked h3{overflow-wrap:anywhere;font-family:Consolas,monospace}#picked .sub{font-size:13px}dl{margin:10px 0 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:0}dd,dt{margin:0;padding:7px 0;overflow-wrap:anywhere;border-bottom:1px solid #eef1f3}dt{color:#60737e;font-size:13px}dd{font-weight:500;white-space:pre-line}#help{font-size:13px;color:#44616e;padding:13px;background:#f0f6f6;border-radius:8px}
+#get{width:220px}#pkg{min-width:75px}.wide{overflow:auto}.wide table{min-width:680px}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid #e4e9ed;overflow-wrap:anywhere}th{font-weight:500;color:#47616f;font-size:12px;background:#f5f8f9}td{max-width:360px;font-size:13px}.bad{color:#ac3718;font-weight:700}.pos{color:#146153}.hint{font-size:12px;color:#556b77;margin-top:10px}#issues{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:112px;overflow:auto}#issues:empty{display:none}#issues button{padding:4px 9px;min-height:28px}
+@media(max-width:870px){main{padding:14px}.grid{grid-template-columns:minmax(0,1fr)}.pad{padding:14px}h1{font-size:21px}.row{gap:6px}button,select,input{font-size:13px;padding:6px 8px}#get{width:170px}#port{height:380px}}
+</style>
+</head>
+<body><main>
+<header class="row between"><div><div class="row"><h1>BGA 球阵分区复核</h1><span class="tag">规划视图</span></div><div class="note" id="caption"></div></div><div class="row" id="summary"></div></header>
+<section class="row between flow"><div id="tabs" class="row"><button data-mode="function" class="on">01　功能分区</button><button data-mode="exit">02　逃线分区</button><button data-mode="runs">03　层间分区</button></div>
+<div class="row"><label>器件 <select id="pkg"></select></label><input type="search" id="get" aria-label="查找球号、网络、功能或出口" placeholder="查找球号、网络、功能或出口"><button id="reset">清除筛选</button></div></section>
+<div class="grid flow">
+<section class="section">
+<div class="board">
+<div class="row between"><span id="pose"></span><label id="lf" hidden>物理层 <select id="layer" style="color:#153643;padding:3px 6px;min-height:29px"></select></label><div class="row" style="padding:0"><button id="smaller" aria-label="缩小">−</button><button id="fit">适配</button><button id="larger" aria-label="放大">＋</button></div></div>
+<div id="port"><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="焊球分区图"></svg></div>
+<div class="row between"><span id="count"></span><small style="color:#a8c4d0">板顶视　X →　Y ↑　单位 mm</small></div>
+</div><div class="pad"><div id="legend"></div><div class="hint">选择图例可筛选。圆点只标球心，用层来自规划，不代表铜形或实际孔跨。</div></div>
+</section>
+<aside class="section pad"><div id="picked"></div><dl id="info"></dl><div id="help"></div></aside>
+</div>
+<section class="section pad flow"><div class="row between"><h2>共享截面与未分配球</h2><span class="sub">占宽与余量均以 mm 计 · 同一截面只统计一次</span></div><div id="issues"></div><div id="ledger" class="wide flow"></div><p class="hint">只计算列出的净宽和需求。余量非负仍须核对转角、孔场、目标入口、参考铜和实际连通。空网名不能证明免接。</p></section>
+<footer class="note flow">数据仅覆盖输入球表。图中没有自动生成的线段或过孔，不能替代 EDA 回读、视觉比对、DRC 或电气验证。</footer>
+</main>
+<script id="source" type="application/json">__BGA_INPUT__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+function add(parent,tag,t,cls){
+  const n=document.createElement(tag);
+  if(t!==undefined)n.textContent=t;
+  if(cls)n.className=cls;
+  parent.append(n);return n;
+}
+const src=JSON.parse(el("source").textContent), b=src.board, bind=b.binding;
+const groups=src.groups, pkgs=b.packages, owners=src.owners;
+const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+const palette=["#58d9b0","#78b8ff","#fcc570","#ce9afc","#fa8caf","#7cdee7","#e7eb81","#98a2ff","#f6a883","#abe79a","#a0bacb","#f4bce6"];
+const fmt=n=>Number(n).toLocaleString("zh-CN",{maximumFractionDigits:6,useGrouping:false});
+const path=g=>g.runs.map(r=>r[0]).join(" → ");
+const layerBox=el("layer");
+add(layerBox,"option","全部用层").value="";
+for(const layer of b.layers)add(layerBox,"option",layer).value=layer;
+layerBox.onchange=()=>{filter="";paint()};
+let mode="function", selected="", filter="", zoom=1, all=[], words=new Map();
+const data=key=>has(owners,key)?owners[key]===null?null:groups[owners[key]]:undefined;
+function cat(g){
+  if(g===undefined)return "未分配";
+  if(g===null)return "免接";
+  if(mode!=="runs")return g[mode];
+  const layer=layerBox.value;
+  if(!layer)return path(g);
+  const route=g.runs.some(r=>r[0]===layer);
+  const ref=g.runs.some(r=>r[1]===layer);
+  if(route&&ref)return "接入或传输 + 参考";
+  if(route)return "接入或传输";
+  return ref?"仅列作参考":"未列用途";
+}
+function color(label){
+  if(label==="未分配")return "#ff806f";
+  if(label==="免接")return "#81939d";
+  if(label==="未列用途")return "#435665";
+  if(label==="接入或传输")return "#58d9b0";
+  if(label==="仅列作参考")return "#fcc570";
+  if(label==="接入或传输 + 参考")return "#98a2ff";
+  const i=words.get(label);
+  return i<palette.length?palette[i]:"hsl("+Math.round(i*137.508%360)+" 64% 73%)";
+}
+function load(ref){
+  el("pkg").value=ref;
+  const pkg=pkgs[ref];
+  all=Object.entries(pkg.balls).map(([pin,[net,x,y]])=>{
+    const id=ref+"."+pin, g=data(id);
+    const keys=[id,net,g?.function,g?.exit,g?.to,owners[id],g?path(g):cat(g)];
+    return {id,pin,net,x:+x,y:+y,g,find:keys.join(" ").toLowerCase()};
+  });
+  el("pose").textContent=ref+"　"+(pkg.face==="top"?"正面":"背面投影")+"　"+fmt(pkg.rotation)+"°";
+  filter="";el("get").value="";selected=(all.find(p=>p.pin==="A1")||all[0]).id;zoom=1;paint();
+}
+function show(p){
+  const picked=el("picked"),dl=el("info"),g=p?.g;
+  picked.replaceChildren();dl.replaceChildren();
+  function field(k,v){add(dl,"dt",k);add(dl,"dd",v)}
+  if(!p){add(picked,"h3","没有匹配的球位");el("help").textContent="更改筛选条件或切换器件后再检查。";return}
+  add(picked,"h3",p.id);
+  add(picked,"div",p.net??"未指定网络","sub");
+  field("板上坐标",fmt(p.x)+" , "+fmt(p.y));
+  if(g){
+    field("功能组",g.function+" / "+owners[p.id]);
+    field("目标",g.to);field("出口",g.exit);field("用层顺序",path(g));
+    field("参考",g.runs.map(([s,r,n])=>s+" → "+(r===null?"未列参考":r+" / "+n)).join("\n"));
+    field("过孔",g.via);field("返回",g.return);
+  }else field("分配状态",g===null?"免接 · "+src.exempt[p.id]:"待核对球表、模式和规划");
+  el("help").textContent=({function:"核对实际球号、网络与目的端。先确认旋转、镜像和 A1 对应关系。",exit:"检查谁共享同一截面，内圈出口有没有被外圈、孔阵或背面去耦封住。",runs:"切换物理层可查看接入、传输和参考。未列用途不排除孔穿越或避空，须另查真实铜层。"})[mode];
+}
+function svg(parent,tag,attrs){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  parent.append(n);return n;
+}
+function paint(){
+  const port=el("port"),map=el("map"),legend=el("legend"),q=el("get").value.trim().toLowerCase();
+  legend.replaceChildren();map.replaceChildren();
+  const totals=new Map();
+  for(const p of all){
+    p.label=cat(p.g);p.live=(!filter||p.label===filter)&&p.find.includes(q);
+    totals.set(p.label,1+(totals.get(p.label)||0));
+  }
+  words=new Map(Array.from(totals.keys(),(v,i)=>[v,i]));
+  let active=all.filter(p=>p.live);
+  if(!active.some(p=>p.id===selected))selected=active[0]?.id||"";
+  for(const [k,n] of totals){
+    const btn=add(legend,"button",undefined,filter===k?"on":"");
+    add(btn,"i").style.background=color(k);
+    add(btn,"span",k+" · "+n);
+    btn.onclick=()=>{filter=filter===k?"":k;paint()};
+  }
+  const xs=all.map(p=>p.x),ys=all.map(p=>p.y);
+  const lowX=Math.min(...xs),highX=Math.max(...xs),lowY=Math.min(...ys),highY=Math.max(...ys);
+  const w=Math.max(240,port.clientWidth)*zoom,h=port.clientHeight*zoom;
+  const dx=highX-lowX,dy=highY-lowY;
+  const scale=Math.min(dx?(w-110)/dx:Infinity,dy?(h-102)/dy:Infinity,1e12);
+  const x0=(w-dx*scale)/2,y0=(h-dy*scale)/2;
+  const minPitch=arr=>{
+    const sorted=Array.from(new Set(arr)).sort((a,b)=>a-b);
+    let min=Infinity;
+    for(let i=1;i<sorted.length;i++)min=Math.min(min,sorted[i]-sorted[i-1]);
+    return min;
+  };
+  const radius=Math.max(2.3,Math.min(22,Math.min(minPitch(xs),minPitch(ys))*scale*.365));
+  map.setAttribute("width",w);map.setAttribute("height",h);
+  const highlight=p=>{
+    selected=p.id;show(p);
+    for(const e of map.querySelectorAll("circle[data-chosen]")){e.removeAttribute("data-chosen");e.setAttribute("stroke","none")}
+    p.dot.setAttribute("stroke","white");p.dot.setAttribute("data-chosen","yes");
+  };
+  for(const p of all){
+    const x=x0+(p.x-lowX)*scale,y=y0+(highY-p.y)*scale;
+    const g=svg(map,"g",{class:"pin",opacity:p.live?1:.14,transform:"translate("+x+" "+y+")",role:"button",tabindex:p.live?0:-1,"aria-label":p.id+" "+(p.net??"")+" "+p.label});
+    svg(g,"title",{}).textContent=p.id+" · "+(p.net??"无网")+" · "+p.label;
+    p.dot=svg(g,"circle",{r:radius,fill:color(p.label),stroke:"none","stroke-width":Math.min(radius*.22,3)});
+    const fs=Math.min(13,radius*2.4/Math.max(p.pin.length,2));
+    if(fs>=8)svg(g,"text",{"text-anchor":"middle",y:fs*.35,fill:p.label==="未列用途"?"#f7fafc":"#102430","font-size":fs}).textContent=p.pin;
+    if(p.live){
+      g.onclick=()=>highlight(p);
+      g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();highlight(p)}};
+    }
+  }
+  const p=active.find(p=>p.id===selected);
+  if(p)highlight(p);else show(null);
+  el("count").textContent="当前 "+active.length+" / "+all.length+" 球　·　"+Math.round(zoom*100)+"%";
+}
+function scaleBy(delta){
+  zoom=delta?Math.min(6,Math.max(1,zoom+delta)):1;paint();
+  const dot=all.find(p=>p.id===selected)?.dot;
+  if(dot&&zoom>1)dot.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+el("fit").onclick=()=>scaleBy(0);el("larger").onclick=()=>scaleBy(.5);el("smaller").onclick=()=>scaleBy(-.5);
+el("pkg").onchange=()=>load(el("pkg").value);
+el("get").oninput=paint;el("reset").onclick=()=>{filter="";el("get").value="";layerBox.value="";paint()};
+for(const btn of el("tabs").children)btn.onclick=()=>{
+  mode=btn.dataset.mode;filter="";el("lf").hidden=mode!=="runs";
+  for(const item of el("tabs").children)item.classList.toggle("on",item===btn);
+  paint();
+};
+el("caption").textContent=[bind.board_id,bind.variant,bind.revision,bind.snapshot_id,bind.frame].join("  /  ");
+for(const k of Object.keys(pkgs))add(el("pkg"),"option",k).value=k;
+for(const [label,warn] of [["器件 "+Object.keys(pkgs).length,false],["未分配 "+src.missing.length,src.missing.length],[src.sections.length?"超额截面 "+src.over:"截面未核",src.over||!src.sections.length]]){
+  add(el("summary"),"span",label,warn?"tag warn":"tag");
+}
+for(const id of src.missing){
+  const item=add(el("issues"),"button",id+" · 待核","warn");
+  item.onclick=()=>{load(id.split(".")[0]);selected=id;paint();el("port").scrollIntoView({block:"nearest"})};
+}
+if(!src.sections.length)add(el("ledger"),"p","未提供截面，容量未验证。","bad");
+else{
+  const table=add(el("ledger"),"table"),tr=add(add(table,"thead"),"tr");
+  for(const name of ["截面 / 层","需求 ID","净宽","已占","预留","待走","组间距合计","需求合计","余量"])add(tr,"th",name);
+  const body=add(table,"tbody");
+  for(const s of src.sections){
+    const line=add(body,"tr");
+    for(const v of [s.id+" / "+s.layer,s.claims.map(c=>c.id).join(" · "),...[
+      s.available_mm,s.totals.used,s.totals.reserved,s.totals.pending,s.gaps_mm,s.required_mm].map(fmt)])add(line,"td",v);
+    add(line,"td",s.over?"缺 "+fmt(-s.margin_mm):Number(s.margin_mm)===0?"无余量":"余 "+fmt(s.margin_mm),s.over||!Number(s.margin_mm)?"bad":"pos");
+  }
+}
+load(Object.keys(pkgs)[0]);
+window.addEventListener("resize",paint);
+</script>
+</body></html>
