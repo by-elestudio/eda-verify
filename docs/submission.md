@@ -29,7 +29,7 @@
 
 **原工程绘制来源**　作者说明[首块四开关 DC-DC 板](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md#绘制来源)由 **ChatGPT（OpenAI）** 绘制，作者给出的绘制模型名称为 ChatGPT 6.3 Astra。这里沿用作者给出的名称，尚未通过原始运行记录核实正式模型标识。
 
-**参赛 Skill 复测**　当前具备完整复现记录的厂商数为 **0**。首板绘制说明和离线 Python 测试均不计入该数。优先复测 OpenAI 和 DeepSeek，其他计划厂商包括 Google、Alibaba、ByteDance。
+**参赛 Skill 复测**　当前具备完整复现记录的厂商数为 **0**。首板绘制说明、目录占位和离线 Python 测试均不计入该数。已建立 OpenAI、DeepSeek、Google、Alibaba、ByteDance 五个厂商目录；优先复测 OpenAI 和 DeepSeek。
 
 示例已按厂商归档至[示例目录总览](../examples/README.md)：OpenAI / ChatGPT 目前只有绘制来源说明，DeepSeek、Google、Alibaba、ByteDance 为占位目录。占位目录和绘制来源均不计入已验证厂商数。
 
