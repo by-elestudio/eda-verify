@@ -4,7 +4,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[目标验收表](ACCEPTANCE.md) · [四开关 DC-DC 工程](examples/DCDC_100V_75V_3A/) · [五页图册](examples/DCDC_100V_75V_3A/DCDC_100V_75V_3A-REV-A2.pdf) · [矢量原理图](examples/DCDC_100V_75V_3A/Schematic-REV-A2.pdf) · [运行记录](examples/DCDC_100V_75V_3A/evidence/offline-run.json)
+[目标验收表](ACCEPTANCE.md) · [示例总览](examples/README.md) · [四开关 DC-DC 工程](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/) · [五页图册](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A-REV-A2.pdf) · [矢量原理图](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/Schematic-REV-A2.pdf) · [运行记录](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)
 
 一块板改版后，原理图上的功能框还对应原来的器件吗？调试口的网络有没有接错？顶层线段数量没变，路径有没有变长？EDA-Verify 希望让每次审查都能指出具体的分区、位号、网络和图层，便于工程师定位问题、局部修改和复验。
 
@@ -12,13 +12,15 @@
 
 ## 首个案例 · 单向四开关 DC-DC
 
-据项目作者说明，本板由 **ChatGPT 6.3 Astra** 绘制。该标注记录原工程的绘制来源，[参赛 Skill 的模型复测](docs/submission.md#模型运行记录)另行记录。
+据项目作者说明，本板由 **ChatGPT（OpenAI）** 绘制，作者给出的模型名称为 **ChatGPT 6.3 Astra**。该标注记录原工程的绘制来源，[参赛 Skill 的模型复测](docs/submission.md#模型运行记录)另行记录；示例按厂商归档见[示例目录](examples/README.md)。
 
-| [正面装配渲染](examples/DCDC_100V_75V_3A/preview/front.png) | [背面装配渲染](examples/DCDC_100V_75V_3A/preview/back.png) |
+示例按模型厂商归档：[OpenAI / ChatGPT](examples/OpenAI/README.md) 保存这份绘制来源说明；[DeepSeek](examples/DeepSeek/README.md)、[Google](examples/Google/README.md)、[Alibaba](examples/Alibaba/README.md)、[ByteDance](examples/ByteDance/README.md) 目前只有占位目录，尚无同版实测记录，未计入已验证厂商。
+
+| [正面装配渲染](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/front.png) | [背面装配渲染](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/back.png) |
 | :---: | :---: |
-| ![REV A.2 正面，输入端子在左、输出端子在右](examples/DCDC_100V_75V_3A/preview/front.png) | ![REV A.2 背面，驱动器 U5 与 U3 位于上方](examples/DCDC_100V_75V_3A/preview/back.png) |
+| ![REV A.2 正面，输入端子在左、输出端子在右](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/front.png) | ![REV A.2 背面，驱动器 U5 与 U3 位于上方](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/back.png) |
 
-REV A.2 采用 STM32F103C8T6，原理图划分为 9 个功能区，PCB 为双层双面装配。100 V 输入、75 V / 3 A 输出是设计目标。**高压、非隔离，未完成实板验证，仅供设计评审。** [案例说明](examples/DCDC_100V_75V_3A/README.md)列出了项目来源、图纸索引、测试边界及已知格式问题。
+REV A.2 采用 STM32F103C8T6，原理图划分为 9 个功能区，PCB 为双层双面装配。100 V 输入、75 V / 3 A 输出是设计目标。**高压、非隔离，未完成实板验证，仅供设计评审。** [案例说明](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md)列出了项目来源、图纸索引、测试边界及已知格式问题。
 
 ## 安装与运行
 
@@ -29,13 +31,13 @@ REV A.2 采用 STM32F103C8T6，原理图划分为 9 个功能区，PCB 为双层
 ```shell
 git clone https://github.com/by-elestudio/eda-verify.git
 cd eda-verify
-python examples/DCDC_100V_75V_3A/check.py all
-python examples/DCDC_100V_75V_3A/test_faults.py
+python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py all
+python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py
 ```
 
 正常情况下第一条 Python 命令输出四行 `PASS`，第二条输出三行 `DETECTED` 和 `PASS: 3/3 injected changes detected on temporary copies`。两条命令均应返回退出码 0。第二条的 `DETECTED` 行会引用被测程序的 `FAIL` 诊断，表示故意引入的错误已被识别。
 
-**要看可编辑工程**，请在完整目录的副本中，用嘉立创 EDA 专业版打开 [DCDC_100V_75V_3A.eprj3](examples/DCDC_100V_75V_3A/DCDC_100V_75V_3A.eprj3)。请保留旁边的 `sch/`、`pcb/` 和 `panel/`。离线测试不需要启动编辑器。
+**要看可编辑工程**，请在完整目录的副本中，用嘉立创 EDA 专业版打开 [DCDC_100V_75V_3A.eprj3](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A.eprj3)。请保留旁边的 `sch/`、`pcb/` 和 `panel/`。离线测试不需要启动编辑器。
 
 ## 三个可单独运行的测试案例
 
@@ -43,16 +45,16 @@ python examples/DCDC_100V_75V_3A/test_faults.py
 
 | 案例 | 运行命令 | 基线预期结果 | 临时副本中的反例 |
 | --- | --- | --- | --- |
-| T01 原理图分区 | `python examples/DCDC_100V_75V_3A/check.py zones` | 9 个有标题的框，158 个位号，161 个带位号的符号单元 | B7 标题改变后定位到 B7 |
-| T02 逐网端点 | `python examples/DCDC_100V_75V_3A/check.py nets` | 76 个网络，414 个有网焊盘，34 个未分配网络的焊盘 | J3.2 改接 GND 后，同时报告 SWDIO 缺少及 GND 多出的端点 |
-| T03 分层布线 | `python examples/DCDC_100V_75V_3A/check.py layers` | 1,004 条有效线段，顶层 538、底层 466。另计 208 个过孔和 24 个覆铜区 | 同一条 SWA 走线端点移动后，定位到顶层线长变化 |
+| T01 原理图分区 | `python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py zones` | 9 个有标题的框，158 个位号，161 个带位号的符号单元 | B7 标题改变后定位到 B7 |
+| T02 逐网端点 | `python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py nets` | 76 个网络，414 个有网焊盘，34 个未分配网络的焊盘 | J3.2 改接 GND 后，同时报告 SWDIO 缺少及 GND 多出的端点 |
+| T03 分层布线 | `python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py layers` | 1,004 条有效线段，顶层 538、底层 466。另计 208 个过孔和 24 个覆铜区 | 同一条 SWA 走线端点移动后，定位到顶层线长变化 |
 
-`python examples/DCDC_100V_75V_3A/check.py files` 单独核对五份工程源文件的 SHA-256 和工程索引。现场复现时建议先运行这项检查，再打开编辑器副本。
+`python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py files` 单独核对五份工程源文件的 SHA-256 和工程索引。现场复现时建议先运行这项检查，再打开编辑器副本。
 
 ### 如何解读结果
 
 - 一条板外 VIN 短线使原始文件的 LINE 数为 1,005。脚本明确识别该记录，再对照编辑器导出的 1,004 条走线。
-- 原工程留存的 [DRC 记录](examples/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)显示 8 组违规数均为 0。[本次 CLI 格式检查](examples/DCDC_100V_75V_3A/evidence/format-validate.json)仍报告 PCB 文件有 4 个错误、2 个警告。两项检查范围不同，原始文件保持不变。
+- 原工程留存的 [DRC 记录](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)显示 8 组违规数均为 0。[本次 CLI 格式检查](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/format-validate.json)仍报告 PCB 文件有 4 个错误、2 个警告。两项检查范围不同，原始文件保持不变。
 - 静态回归只验证与该设计快照的一致性。它不证明电路功能、物理导通、绝缘和温升符合目标。
 
 ## 项目目标与交付进度

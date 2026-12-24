@@ -21,15 +21,17 @@
 
 ## 已运行的离线测试
 
-输入为 REV A.2 的嘉立创 EDA 工程。使用 Windows、Python 3.11.1 和标准库执行[复现命令](../README.md#安装与运行)。[原始命令与结果](../examples/DCDC_100V_75V_3A/evidence/offline-run.json)记录每条命令的退出码，以及检查时的脚本和输入表 SHA-256。
+输入为 REV A.2 的嘉立创 EDA 工程。使用 Windows、Python 3.11.1 和标准库执行[复现命令](../README.md#安装与运行)。[原始命令与结果](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)记录每条命令的退出码，以及检查时的脚本和输入表 SHA-256；其中 `command` 字段保留目录重排前的路径。
 
-用嘉立创 EDA 专业版 4.1.126 单独执行了[严格文件校验](../examples/DCDC_100V_75V_3A/evidence/format-validate.json)。编辑器 DRC 数据来自 [2026-12-18 的原项目复核摘录](../examples/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)。工程的原始形成时间与入库时间分别保留，离线测试记录不计为模型运行记录。
+用嘉立创 EDA 专业版 4.1.126 单独执行了[严格文件校验](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/format-validate.json)。编辑器 DRC 数据来自 [2026-12-18 的原项目复核摘录](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)。工程的原始形成时间与入库时间分别保留，离线测试记录不计为模型运行记录。
 
 ## 模型运行记录
 
-**原工程绘制来源**　作者说明[首块四开关 DC-DC 板](../examples/DCDC_100V_75V_3A/README.md#绘制来源)由 ChatGPT 6.3 Astra 绘制。这里沿用作者给出的名称，尚未通过原始运行记录核实正式模型标识。
+**原工程绘制来源**　作者说明[首块四开关 DC-DC 板](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md#绘制来源)由 **ChatGPT（OpenAI）** 绘制，作者给出的绘制模型名称为 ChatGPT 6.3 Astra。这里沿用作者给出的名称，尚未通过原始运行记录核实正式模型标识。
 
 **参赛 Skill 复测**　当前具备完整复现记录的厂商数为 **0**。首板绘制说明和离线 Python 测试均不计入该数。优先复测 OpenAI 和 DeepSeek，其他计划厂商包括 Google、Alibaba、ByteDance。
+
+示例已按厂商归档至[示例目录总览](../examples/README.md)：OpenAI / ChatGPT 目前只有绘制来源说明，DeepSeek、Google、Alibaba、ByteDance 为占位目录。占位目录和绘制来源均不计入已验证厂商数。
 
 每次验证先记录 `git rev-parse HEAD` 的结果，固定相同的输入、任务、权限和通过条件。建议按以下表格记录每次运行，附去除密钥、个人路径和隐私信息后的原始日志。模型不支持的操作应注明限制。
 

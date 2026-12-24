@@ -1,6 +1,6 @@
 # 单向四开关 DC-DC · REV A.2
 
-[五页设计图册](DCDC_100V_75V_3A-REV-A2.pdf) · [A2 矢量原理图](Schematic-REV-A2.pdf) · [目标验收表](../../ACCEPTANCE.md)
+[五页设计图册](DCDC_100V_75V_3A-REV-A2.pdf) · [A2 矢量原理图](Schematic-REV-A2.pdf) · [目标验收表](../../../../ACCEPTANCE.md) · [示例目录](../../../README.md)
 
 本例保存嘉立创 EDA 文件夹工程 `DCDC_100V_75V_3A` 的设计评审版本。目标为直流 100 V 输入、75 V / 3 A 输出（225 W），采用 STM32F103C8T6 数字控制。主功率回路输入输出共负极，未隔离。**本例仅用于离线工程复核**。闭环固件、绝缘配合、热设计与实板带载结果均未在本例中验证。
 
@@ -11,7 +11,7 @@
 
 ## 绘制来源
 
-作者提供的绘制模型名称为 **ChatGPT 6.3 Astra**（原始写法 `chatgpt6.3astra`）。这是对首板绘制过程的说明。仓库保留了工程结果和后续离线复核记录，尚未附上生成会话的可复现输入与模型版本记录。
+作者说明本板由 **ChatGPT（OpenAI）** 绘制，提供的绘制模型名称为 **ChatGPT 6.3 Astra**（原始写法 `chatgpt6.3astra`）。这是对首板绘制过程的来源归属，不计作模型运行验证。仓库保留了工程结果和后续离线复核记录，尚未附上生成会话的可复现输入与模型版本记录。
 
 ## 打开工程
 
@@ -53,6 +53,8 @@ python test_faults.py
 | 将 SWA 顶层一条线的端点沿 X 轴移 5 mil | 线段总数不变，SWA 顶层总线长与归档值不一致 |
 
 [复跑结果与测试输入指纹](evidence/offline-run.json) · [原工程复核记录摘录](evidence/review-2026-12-18.json) · [本次 CLI 格式检查](evidence/format-validate.json)
+
+> 目录重排说明：本案例原位于仓库的 `examples/DCDC_100V_75V_3A`，现移至此处。`evidence/offline-run.json` 保留 2026-12-20 的原始记录，其中 `command` 字段仍写旧路径；按本页和根目录 README 给出的当前路径运行即可，证据中的输出与文件指纹未改动。
 
 ## 如何理解检查结果
 
