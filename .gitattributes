@@ -11,3 +11,8 @@
 *.md text eol=lf
 *.py text eol=lf
 *.sha256 text eol=lf
+# Keep published RK3588 evidence byte-identical across platforms.
+examples/OpenAI/ChatGPT/RK3588/evidence/** -text
+*.webp binary
+*.jpg binary
+*.gif binary

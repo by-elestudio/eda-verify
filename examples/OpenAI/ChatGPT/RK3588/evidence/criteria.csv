@@ -1,0 +1,3 @@
+﻿rail,rated_sum_uF,strictly_greater_than_uF,recorded,excluded,source_label,issue
+LIT,130.500,150,FAIL,C84→SNS_LIT,HW PDF p.53,PWR-01
+NPU,197.200,200,FAIL,C144→SNS_NPU,HW PDF p.54,PWR-02

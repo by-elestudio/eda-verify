@@ -1,0 +1,79 @@
+[
+  {
+    "revision": 19,
+    "joined": 173,
+    "rats": 3463,
+    "drc": 5219,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 50,
+    "joined": 530,
+    "rats": 912,
+    "drc": 4349,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 98,
+    "joined": 794,
+    "rats": 68,
+    "drc": 4416,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 122,
+    "joined": 842,
+    "rats": 0,
+    "drc": 4745,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 124,
+    "joined": 842,
+    "rats": 0,
+    "drc": 1284,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 125,
+    "joined": 842,
+    "rats": 0,
+    "drc": 321,
+    "drc_state": "failed"
+  },
+  {
+    "revision": 126,
+    "joined": 842,
+    "rats": 0,
+    "drc": 0,
+    "drc_state": "passed"
+  },
+  {
+    "revision": 127,
+    "joined": 842,
+    "rats": 0,
+    "drc": 0,
+    "drc_state": "passed"
+  },
+  {
+    "revision": 128,
+    "joined": 842,
+    "rats": 0,
+    "drc": 0,
+    "drc_state": "passed"
+  },
+  {
+    "revision": 129,
+    "joined": 842,
+    "rats": 0,
+    "drc": 0,
+    "drc_state": "passed"
+  },
+  {
+    "revision": 130,
+    "joined": 842,
+    "rats": 0,
+    "drc": 0,
+    "drc_state": "passed"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "before": "Route129",
+  "after": "Route130",
+  "before_sha256": "69799790ef3a100c928baf381ad17aaff3562ba49b850a1b548c72f70dee1bdb",
+  "sha256": "520999ba6ec0ea9c8795e519dcc9db066312495df7f8318614b6166b4b55d3db",
+  "identical_rules": true,
+  "rule_count": 224,
+  "all_line_objects_identical": true,
+  "all_pad_objects_identical": true,
+  "moved_vias": 12,
+  "moved_net": "AUX33",
+  "redrawn_zone_contours": [
+    "LOGIC_L3",
+    "AUX_APPROACH",
+    "AUX_MAIN"
+  ],
+  "refilled_zones_with_area_delta_gt_10um2": [
+    "GPU_L4",
+    "GPU_L6",
+    "LOGIC_L3",
+    "AUX_APPROACH",
+    "AUX_MAIN"
+  ]
+}

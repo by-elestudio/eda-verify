@@ -1,0 +1,22 @@
+{
+  "Route130-all-pins.csv": "bc4c1b15371c1b09c1ec5f2dd17bfad7836bcee502aea788e6f499aef6cf6a81",
+  "Route130-all-pads.csv": "fbb677857e450884ce0a6fa62b4977c658faec8391de1d06b9913436ca4985ac",
+  "Route130-equivalence.json": "492e6238b3e9505e113db9015ab805a9dfa76148f69a9635288f9dbb08c23ab2",
+  "Route130-copper.json": "bb913ba5fd9d0ab33109fc74ebf29d44ff5097e5138d71f6b4e776f0f2dc5f58",
+  "Route130-joined.json": "63b27be6c1d662ee00e3b4bbe599a330eaf29e7a260cc4c5fa0014198b539017",
+  "交付复查.json": "44cf3c1d0fcdf144aee9d1a841e1c12d22c28aec9f9ecfab6f87e36db282c3ea",
+  "压降对照.csv": "e5df6e6bb1baf05f7c7bd916f93ebfeb5a14004969619bb15d237349a574a529",
+  "Route130-AUX-delta.json": "553a4b80c07b26c0129da45ddc44c9931a2035e1a9e91de60587c32b4ea4fbfe",
+  "Route130-AUX-moved.csv": "5d1a79f1728628b3de6cda58f7d037eab288fa118a2287b9a29553f0c4e3fe3c",
+  "Route130-Zmanifest.json": "cd6a56d3ebbfd1db417e3b8789b8443d91982f613fc48e727e39e58cdab3a711",
+  "Route130-Zaudit.csv": "8703d80e9bcc877f7415e164fdb4abcdcd7b016deda383aad8436f0457934a63",
+  "Route130-reference-locations.csv": "33ff3cd539a4a8e897c76ccb6165b4ce8963e108d1b861a29662a1d105382ef8",
+  "分区实测.csv": "49a15e751b2a44eb0ad21264b58deb80d26ce532d3cd1a72f49aafd420a3f699",
+  "12-LDO压差与温升.csv": "1242b5c6f248f85746883cdcf7cf9ffeb70a2bc92974f0ebe91c8c82cde49e75",
+  "RK3588-原理图.pdf": "62c672926871ad5c3b4eb89322ba2f9c298ca3150d65696f756e8d3366be1964",
+  "Route130-final-validation.json": "e3444e1ffec64d273898767df34efc5a0071a17821461d564afcb65bd1932151",
+  "Route130-zip-reopen.json": "7bacfd5655bf5e611b7976dcf483052bfecdc927df0246762e160a2176d72ed3",
+  "Route128-ddr-space.csv": "006d46a1b308a8913b7d652fab4c7afd90f6bdb989c2a692e38ddffe54ca9ac1",
+  "Route129-ddr-space.csv": "ea3c8328d79cc382a7220197a423efb32eb142922d87b46f02ef5c8d2c5a07d0",
+  "Route130-ddr-space.csv": "ea3c8328d79cc382a7220197a423efb32eb142922d87b46f02ef5c8d2c5a07d0"
+}

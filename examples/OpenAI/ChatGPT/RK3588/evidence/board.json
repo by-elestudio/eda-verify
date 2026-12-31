@@ -1,0 +1,38 @@
+{
+  "version": "Route130",
+  "pcb_sha256": "520999ba6ec0ea9c8795e519dcc9db066312495df7f8318614b6166b4b55d3db",
+  "native_files_stable": true,
+  "schematic_sheets_unchanged": 34,
+  "source_netlist_sha256": "b77061be34dfca29894d2bd7f554b5478dad5e22263c60796ce6c498995ab83c",
+  "components": 1367,
+  "sides": {
+    "T": 627,
+    "B": 740
+  },
+  "schematic_pins": 5964,
+  "nonet": 498,
+  "physical_pads": 5967,
+  "multiple_pad_pin": {
+    "J24.20": 4
+  },
+  "signal_or_supply_nets": 842,
+  "fully_joined": 842,
+  "native_net_differences": 0,
+  "physical_pad_differences": 0,
+  "differential_pairs": 90,
+  "copper_regions": 199,
+  "native_rules": {
+    "default_net_count": 637,
+    "vippo_net_count": 205
+  },
+  "archive_sha256": "e569b1661acf9cffbe69d5d56179306dae0f692c561609355f48f485692ecd56",
+  "skill_sha256": "6281a1875aaef287842c890effdd81b03accc4e6c88b71543861a0ff44b66dec",
+  "line_count": 11525,
+  "line_mm": 26105.308548,
+  "dependent_on_pours": 42,
+  "shorts": 0,
+  "floating": 0,
+  "format_info": {
+    "REF_UNVERIFIABLE": 1
+  }
+}

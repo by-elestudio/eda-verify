@@ -1,0 +1,152 @@
+{
+  "start_scope": "Offline checks of bundled samples and archived comparisons only. No new editor session or model request from Python.",
+  "captured_at": "2026-12-31T16:04:10+08:00",
+  "python": "3.12.14",
+  "platform": "Windows",
+  "skill_snapshot": "6281a1875aaef287842c890effdd81b03accc4e6c88b71543861a0ff44b66dec",
+  "rk_evidence_manifest": "07aac53e20c2637281914e5e3cbe855dff2dbe4c0b2d6ff9d96ef8ef2ab5a128",
+  "tested_files": {
+    "examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py": "e3a8e8ad3bd5224e61d686b4d48cd92949243b2999559bf30632b8cbc83633b6",
+    "examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py": "3b390d9c0b91e167a016dcdf2401a35dfd400bbdb222e30a33680774151fcb2b",
+    "examples/OpenAI/ChatGPT/RK3588/verify.py": "50c878d1586805274ddccc025ded86b66e1026fa42ed3212175ba4e057c1aebf",
+    "skills/test_examples.py": "ce016aab882390b1684d2cc87b96371e30c87d178a85d05408ddf41b853eb4ab"
+  },
+  "runs": [
+    {
+      "command": "python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py all",
+      "exit_code": 0,
+      "stdout": [
+        "PASS files: 5 source files match archived SHA-256 and project links",
+        "PASS zones: 9 zones / 158 designators / 161 symbol units",
+        "PASS nets: 76 nets / 414 assigned pads / 34 unassigned pads",
+        "PASS layers: 1005 raw lines / 1004 routed (538 top + 466 bottom) / 208 vias / 24 pours; 1 known off-board VIN"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py zones",
+      "exit_code": 0,
+      "stdout": [
+        "PASS zones: 9 zones / 158 designators / 161 symbol units"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py nets",
+      "exit_code": 0,
+      "stdout": [
+        "PASS nets: 76 nets / 414 assigned pads / 34 unassigned pads"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py layers",
+      "exit_code": 0,
+      "stdout": [
+        "PASS layers: 1005 raw lines / 1004 routed (538 top + 466 bottom) / 208 vias / 24 pours; 1 known off-board VIN"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py",
+      "exit_code": 0,
+      "stdout": [
+        "DETECTED zones: FAIL zones: B7: title",
+        "DETECTED nets: FAIL nets: GND PCB pads: missing=[], extra=['J3.2'] | SWDIO PCB pads: missing=['J3.2'], extra=[]",
+        "DETECTED layers: FAIL layers: SWA: layer 1 length differs by 0.091747 mm",
+        "PASS: 3/3 injected changes detected on temporary copies"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py all",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R00 | 21 evidence files, 354 Skill files",
+        "PASS R01 | 31 circuit sheets, 87 zones, 49 seams, no frame misalignment",
+        "PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences",
+        "PASS R03 | reproduced recorded findings | LIT 130.5 uF vs >150 uF = FAIL | NPU 197.2 uF vs >200 uF = FAIL",
+        "HOLD hardware | 5 FAIL + 7 UNKNOWN in initial review; 13 correction items retained in expanded review",
+        "PASS R04 | DB_DQ14: 14 lines, 15.893 mm on L1/L3 | archived totals: 8 layers, 11525 lines, 199 copper regions",
+        "PASS R05 | L3 DB_DMI0 / DB_DQ14, minima R128/R129/R130: 0.2110 / 0.2915 / 0.2915 mm",
+        "PASS R06 | AUX33 records: 12 via moves, 3 contours; 224 rules, pads and lines unchanged",
+        "PASS R07 | U86.1 at 2.4 A distributed: 117.20 -> 60.42 mV (-48.4%) | forward copper DC estimate only",
+        "PASS R08 | DB_DQ14: 6.326/15.893 mm modeled | controlled length 37.16% | 63 projection gaps, 53 nets; end-to-end impedance unverified",
+        "PASS R09 | recorded DRC: R122 4745 -> R130 0; three reopen records at 0; 842 nets",
+        "HOLD | archive checks only; no new EDA run, fabrication release or hardware test",
+        "DETECTED RN1 | J24.20 missing on SHIELD, extra on GND; in-memory fault only"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py nets",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py fault",
+      "exit_code": 0,
+      "stdout": [
+        "DETECTED RN1 | J24.20 missing on SHIELD, extra on GND; in-memory fault only"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py nets",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py supervision",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R03 | reproduced recorded findings | LIT 130.5 uF vs >150 uF = FAIL | NPU 197.2 uF vs >200 uF = FAIL",
+        "HOLD hardware | 5 FAIL + 7 UNKNOWN in initial review; 13 correction items retained in expanded review"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py spacing",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R05 | L3 DB_DMI0 / DB_DQ14, minima R128/R129/R130: 0.2110 / 0.2915 / 0.2915 mm"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py aux",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R06 | AUX33 records: 12 via moves, 3 contours; 224 rules, pads and lines unchanged"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py drop",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R07 | U86.1 at 2.4 A distributed: 117.20 -> 60.42 mV (-48.4%) | forward copper DC estimate only"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py impedance",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R08 | DB_DQ14: 6.326/15.893 mm modeled | controlled length 37.16% | 63 projection gaps, 53 nets; end-to-end impedance unverified"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py gates",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R09 | recorded DRC: R122 4745 -> R130 0; three reopen records at 0; 842 nets",
+        "HOLD | archive checks only; no new EDA run, fabrication release or hardware test"
+      ]
+    },
+    {
+      "command": "python skills/test_examples.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS D01 | demo, child exit 3 | U4, 3 selected, 2 missing sources",
+        "PASS D02 | demo, child exit 1 | 4 paths, expected subset failure",
+        "PASS D03 | demo, child exit 0 | 12 straight lines, 2 vias, 80 mm",
+        "PASS D04 | demo, child exit 1 | failure at U1.C2 on b1, missing exit limit at U8.H2",
+        "PASS D05 | demo, child exit 0 | CMD_A L3, centerline delta +1.331371 mm"
+      ]
+    }
+  ]
+}

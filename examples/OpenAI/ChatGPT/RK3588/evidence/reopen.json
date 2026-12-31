@@ -1,0 +1,52 @@
+{
+  "zip_sha256": "e569b1661acf9cffbe69d5d56179306dae0f692c561609355f48f485692ecd56",
+  "pcb_sha256": "520999ba6ec0ea9c8795e519dcc9db066312495df7f8318614b6166b4b55d3db",
+  "verified_files": 573,
+  "native_files": 37,
+  "eda": [
+    {
+      "board": "Route130",
+      "ratlines": 0,
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1798686938069
+      }
+    },
+    {
+      "board": "Route913",
+      "ratlines": 0,
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1798687065547
+      }
+    },
+    {
+      "board": "Route914",
+      "ratlines": 0,
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1798688365028
+      }
+    }
+  ],
+  "strict_schematic": true,
+  "strict_pcb": true,
+  "after_extract": {
+    "verified_after_reopen": true,
+    "source_sha256": "e569b1661acf9cffbe69d5d56179306dae0f692c561609355f48f485692ecd56",
+    "pcb_sha256": "520999ba6ec0ea9c8795e519dcc9db066312495df7f8318614b6166b4b55d3db",
+    "logical_pins": 5964,
+    "nets": 842,
+    "unrouted": 0,
+    "net_differences": 0
+  }
+}
