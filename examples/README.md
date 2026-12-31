@@ -1,13 +1,10 @@
-# 示例目录
+# 两块工程示例
 
-本目录按模型厂商归档示例与模型运行记录。当前仓库只有一份由 ChatGPT 绘制的 DC-DC 设计示例；其他四家仅建立占位目录，尚无实测记录。
+[运行步骤](../README.md#快速运行) · [验收表](../ACCEPTANCE.md) · [模型兼容性](../docs/compatibility.md)
 
-| 厂商目录 | 当前可核实内容 | 证据状态 |
+| 工程 | 能复查什么 | 交付范围 |
 | --- | --- | --- |
-| [OpenAI](OpenAI/README.md) / [ChatGPT](OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md) | [单向四开关 DC-DC · REV A.2](OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md) | 项目作者说明该板由 ChatGPT 6.3 Astra 绘制。这是设计绘制来源归属，仓库尚无同版 Skill 的实测运行记录。 |
-| [DeepSeek](DeepSeek/README.md) | 待补 | 只有占位说明，尚无运行记录 |
-| [Google](Google/README.md) | 待补 | 只有占位说明，尚无运行记录 |
-| [Alibaba](Alibaba/README.md) | 待补 | 只有占位说明，尚无运行记录 |
-| [ByteDance](ByteDance/README.md) | 待补 | 只有占位说明，尚无运行记录 |
+| [四开关 DC-DC REV A.2](OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md) | 分区、端点、分层与异常对照 | 可编辑工程、图册与静态回归 |
+| [RK3588 Rev C R130](OpenAI/ChatGPT/RK3588/README.md) | 87 个分区、J24 映射、DDR、AUX33 及重开记录 | 脱敏样例、整板摘要与展示图 |
 
-赛事规则要求同一作品版本、同一组测试样例在各厂商实际运行后，记录模型名称及版本、测试样例、预期结果与运行命令；[参赛说明与模型运行记录规范](../docs/submission.md#模型运行记录)给出了应保存的字段。目录占位、首板绘制来源和离线 Python 回归均**不计入**已验证厂商数。
+工程按原设计归属放在 [OpenAI](OpenAI/README.md) 下。不同厂商复测共用同一套样例，不复制多份工程，不将目录占位计为通过。

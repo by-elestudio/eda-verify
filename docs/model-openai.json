@@ -1,0 +1,75 @@
+{
+  "start": "2026-12-31T16:06:51+08:00",
+  "end": "2026-12-31T16:06:54+08:00",
+  "commit": "6db22632fb8b7ff2ed760d6771ad17aea5fab1bd",
+  "skill_sha256": "6281a1875aaef287842c890effdd81b03accc4e6c88b71543861a0ff44b66dec",
+  "sample_sha256": "07aac53e20c2637281914e5e3cbe855dff2dbe4c0b2d6ff9d96ef8ef2ab5a128",
+  "test_sha256": "50c878d1586805274ddccc025ded86b66e1026fa42ed3212175ba4e057c1aebf",
+  "task_sha256": "22fee5c1873dd67166239d1c4a5c05ec4fe8b41b2caa2d6c2577fa22eeeb8a53",
+  "evidence_unchanged": 22,
+  "runs": [
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py frames",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R01 | 31 circuit sheets, 87 zones, 49 seams, no frame misalignment"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py nets",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py fault",
+      "exit_code": 0,
+      "stdout": [
+        "DETECTED RN1 | J24.20 missing on SHIELD, extra on GND; in-memory fault only"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py nets",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py routing",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R04 | DB_DQ14: 14 lines, 15.893 mm on L1/L3 | archived totals: 8 layers, 11525 lines, 199 copper regions"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py drop",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R07 | U86.1 at 2.4 A distributed: 117.20 -> 60.42 mV (-48.4%) | forward copper DC estimate only"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py gates",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R09 | recorded DRC: R122 4745 -> R130 0; three reopen records at 0; 842 nets",
+        "HOLD | archive checks only; no new EDA run, fabrication release or hardware test"
+      ]
+    },
+    {
+      "command": "python examples/OpenAI/ChatGPT/RK3588/verify.py supervision",
+      "exit_code": 0,
+      "stdout": [
+        "PASS R03 | reproduced recorded findings | LIT 130.5 uF vs >150 uF = FAIL | NPU 197.2 uF vs >200 uF = FAIL",
+        "HOLD hardware | 5 FAIL + 7 UNKNOWN in initial review; 13 correction items retained in expanded review"
+      ]
+    }
+  ],
+  "provider": "OpenAI",
+  "host": "Codex",
+  "thread_model": "gpt-6.3-astra",
+  "model_source": "Codex thread model field",
+  "mode": "Existing host conversation, assisted local test, no independent API receipt or clean-room benchmark."
+}

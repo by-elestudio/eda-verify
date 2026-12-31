@@ -1,14 +1,21 @@
-# EDA-Verify 目标验收表
+# EDA Verify 目标验收表
 
-[项目首页](README.md) · [示例总览](examples/README.md) · [工程与图册](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/) · [复现记录](docs/submission.md)
+[项目首页](README.md) · [本轮输出](docs/test-results.json) · [参赛清单](docs/submission.md)
 
-**本次范围**为单向四开关 DC-DC 工程 REV A.2 的静态复核。记录日期为 2026-12-20。[源文件提交](https://github.com/by-elestudio/eda-verify/commit/a852707f823356da1a2a49a590479457968b9a09)和[测试提交](https://github.com/by-elestudio/eda-verify/commit/06f521bf91483dd486877047de4be2d421607213)分别固定输入与检查方法。
+按当前立项目标分项记录，提交前与活动页保存的原文再核对。**测试复现、硬件通过和比赛提交是三个不同的状态。** 结果对应 `6db22632fb8b` 的运行代码、样例和 Skill 快照。
 
-“通过”只覆盖该行列出的条件。“不通过”表示有可复现的偏差。“依据不足”表示缺少必要证据，不能判为合格。计划中的功能单列，未发布的能力不折算为通过。
+| 目标 | 结果与依据 | 仍需验证 |
+| --- | --- | --- |
+| 原理图分区设计和逐区核对 | [31 张电路页、87 个区的几何复算](examples/OpenAI/ChatGPT/RK3588/evidence/layout.json)通过。DC-DC 还覆盖分区成员与标题。 | 单独的几何检查不覆盖全部设计需求、器件选型或可读性。 |
+| PCB 分区布局、按信号分类走线与分层检查 | [八层图集](examples/OpenAI/ChatGPT/RK3588/README.md)和[分层统计](examples/OpenAI/ChatGPT/RK3588/evidence/layers.csv)，单网直线长度可重算。 | 工程演进为历史快照，完整设计决策及工艺尚未逐项签核。 |
+| 原理图独立监管 | [复审台账](examples/OpenAI/ChatGPT/RK3588/evidence/review.csv)保留 13 项确定整改。R03 复算两项电源问题，工程不放行。 | 关闭设计问题并在更新过的原理图上重新评审。 |
+| 错误定位与局部调整 | RN1 定位 J24.20，R05 至 R07 分别核对 DDR 间距、AUX33 修改边界和压降降幅。 | 内存故障和历史改版分别取证。没有宣称自动写回或实物改版完成。 |
+| 模型接入 | [OpenAI 固定样例](docs/model-openai.md)，模型字段、版本、输入、命令和判读齐备。 | 独立会话的完整录屏、其他厂商同题复测。 |
+| 可复现交付 | [代码](skills/README.md)、两个案例、[实跑记录](docs/test-results.json)和[历史开发摘要](examples/OpenAI/ChatGPT/RK3588/PROCESS.md)已入库。 | 发布演示视频并在活动页正式提交。 |
 
-## 1. 可复现的工程检查
+## 1. 四开关 DC-DC · REV A.2
 
-测试命令从仓库根目录运行。下表中 `check.py` 和 `test_faults.py` 的完整路径见[运行说明](README.md#安装与运行)。[实际输出与文件指纹](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)可逐项对照。
+测试命令从仓库根目录运行。下表中 `check.py` 和 `test_faults.py` 的完整路径见[运行说明](README.md#快速运行)。[实际输出与文件指纹](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)可逐项对照。
 
 | 编号 | 验收目标 | 操作及通过条件 | 当前结果 | 证据 |
 | --- | --- | --- | --- | --- |
@@ -24,16 +31,23 @@
 
 反例仅在临时工作副本中执行，各自先验证原始输入可通过，再验证指定错误。3/3 是这三种人工改动的检出结果，不能推算未知工程的检出率。
 
-## 2. 立项目标与缺口
 
-| 目标 | 可核验的完成条件 | 当前进展 | 还缺什么 |
-| --- | --- | --- | --- |
-| 需求与方案 | 每条需求对应功能区、依据、约束及验证方法 | 示例有 9 区分工与设计目标 | 物料选型证据、工作条件及最坏情况复算 |
-| 原理图分区设计 | 从需求建立独立引脚和网络基准，生成可编辑功能区并逐区复核 | 已提供图页和 T01、T02 | 从新输入生成的记录、全页和逐区视觉检查、ERC 记录 |
-| PCB 布局与分类走线 | 给出分区、网络类别和通道依据，逐段指定几何并回读，检查各层和跨层关系 | 已提供双层 PCB、逐网用途和 T03 | 同版执行过程、跨层回流证据和可重放的布线决策 |
-| 独立监管 | 监管者独立获取证据，输出问题位置、影响及三态结论 | 三类受控差异可检出 | 完整监管工作流及对未知问题的验证 |
-| 局部调整与复验 | 保留修改前快照，按授权最小修改，核对原问题、邻区和未授权差异，异常可回退 | 已具备对照用的前后状态测试 | 实际修正、回退和复验记录 |
-| 多模型兼容 | 至少一家模型厂商按同一版本、同一输入复现，有模型名称、版本、操作与结果 | 已记录 ChatGPT（OpenAI）的绘制来源，尚缺同版 Skill 的可复现实测；其余四家为占位目录 | [模型验证规范](docs/submission.md#模型运行记录) |
-| 完整交付 | 参赛 Skill 完整开源，能在指定宿主中安装调用，有至少 3 个可运行测试案例、公开仓库和演示视频 | 离线样例、中文说明、本表和 [5 个 Skill 目录](skills/README.md) | 同版实际调用与模型实测、演示视频、公开仓库及正式提交 |
+## 2. RK3588 · Rev C / R130
 
-**阶段结论**　示例的离线回归和三个故障对照均已运行，严格格式检查仍有未解决项；5 个 Skill 的文档与脚本已入库，但没有同版实测记录。当前材料不足以宣称整板电气、实物性能或完整 Skill 参赛作品已通过验收。
+[判据和数据范围](examples/OpenAI/ChatGPT/RK3588/VERIFICATION.md) · [代码](examples/OpenAI/ChatGPT/RK3588/verify.py) · [工程限制](examples/OpenAI/ChatGPT/RK3588/LIMITATIONS.md)
+
+| 编号 | 运行命令 | 本轮实跑结果 |
+| --- | --- | --- |
+| R00 | `python examples/OpenAI/ChatGPT/RK3588/verify.py files` | 核对 354 个 Skill 文件与 21 个证据文件的 SHA-256 |
+| R01 | `python examples/OpenAI/ChatGPT/RK3588/verify.py frames` | 重算 31 张电路页、87 个功能区、49 条接缝的框线几何 |
+| R02 | `python examples/OpenAI/ChatGPT/RK3588/verify.py nets` | 比对样例的 132 个逻辑引脚与 135 个物理焊盘，定位 S25 / B61 的 J24.20 |
+| R03 | `python examples/OpenAI/ChatGPT/RK3588/verify.py supervision` | 复算 LIT 130.5 µF 与 NPU 197.2 µF，两项均低于审查门槛，保留 HOLD |
+| R04 | `python examples/OpenAI/ChatGPT/RK3588/verify.py routing` | 复算 DB_DQ14 的 14 个直线段，共 15.893 mm。核对八层汇总数 |
+| R05 | `python examples/OpenAI/ChatGPT/RK3588/verify.py spacing` | 在三版 DDR 数据中复得 0.2110、0.2915、0.2915 mm 的最小铜边距 |
+| R06 | `python examples/OpenAI/ChatGPT/RK3588/verify.py aux` | 核对 AUX33 改版记录，12 个过孔、3 个铜面轮廓，224 条规则保持一致 |
+| R07 | `python examples/OpenAI/ChatGPT/RK3588/verify.py drop` | 重算 U86.1 估算压降相对降幅 48.4%（2.4 A 分配负载） |
+| R08 | `python examples/OpenAI/ChatGPT/RK3588/verify.py impedance` | 复核受控网络可估长度占比 37.16%，保留端到端未核状态 |
+| R09 | `python examples/OpenAI/ChatGPT/RK3588/verify.py gates` | 核对原工程、独立副本、解压副本的存档 DRC 均为 0 |
+| RN1 | `python examples/OpenAI/ChatGPT/RK3588/verify.py fault` | 仅在内存改接 J24.20，预期 SHIELD 缺少、GND 多出同一端点 |
+
+R00–R09 的预期条件均已复现，RN1 在临时内存中检出错接。另有 `python skills/test_examples.py` 的 D01–D05，分别覆盖器件规则、阻抗子集、长度、出脚和局部长度补偿。教学数据不计入 RK3588 的原生工程结论。

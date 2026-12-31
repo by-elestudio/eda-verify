@@ -1,20 +1,87 @@
-# EDA-Verify
+# EDA Verify
 
-面向嘉立创 EDA 的原理图与 PCB 分级验收工具 · AI Agent 赛道
+**用于嘉立创 EDA 的原理图设计、PCB 布局与独立验收 Skill**
 
 #嘉立创EDA AI生态热身赛
 
-[目标验收表](ACCEPTANCE.md) · [示例总览](examples/README.md) · [四开关 DC-DC 工程](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/) · [五页图册](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A-REV-A2.pdf) · [矢量原理图](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/Schematic-REV-A2.pdf) · [运行记录](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)
+[快速运行](#快速运行) · [安装 Skill](skills/README.md) · [目标验收表](ACCEPTANCE.md) · [工程图集](examples/OpenAI/ChatGPT/RK3588/README.md) · [模型实测](docs/compatibility.md) · [演示步骤](docs/demo.md)
 
-一块板改版后，原理图上的功能框还对应原来的器件吗？调试口的网络有没有接错？顶层线段数量没变，路径有没有变长？EDA-Verify 希望让每次审查都能指出具体的分区、位号、网络和图层，便于工程师定位问题、局部修改和复验。
+| RK3588 · 嘉立创 EDA 三维视图 | R130 · 八层走线叠图 |
+| :---: | :---: |
+| [![RK3588 三维视图](examples/OpenAI/ChatGPT/RK3588/images/3d/corner.webp)](examples/OpenAI/ChatGPT/RK3588/README.md) | [![R130 多层走线](examples/OpenAI/ChatGPT/RK3588/images/routing/board.webp)](examples/OpenAI/ChatGPT/RK3588/VERIFICATION.md) |
 
-**当前可直接复跑的内容**为一个真实硬件设计案例的离线检查程序；配套的 5 个 Agent Skill（原理图设计、PCB 布局布线、独立监管及嘉立创 EDA 接口）已随仓库提供，入口、来源与依赖见 [Agent Skills 索引](skills/README.md)。仓库尚未附这些技能在本版输入上的调用与模型复测记录。下方测试无需模型账号，不计入模型兼容性成绩。
+**飞线归零，还要查什么？** 在 RK3588 的 R122 版，842 个网络已经接通，原生 DRC 仍列出 4,745 项。R130 的三份重开记录里，DRC 均为 0，原理图复审仍保留 13 项确定整改。工程师可以从检查记录追到具体的设计版本、功能区和引脚，再判断哪些结论有证据支持。
 
-## 首个案例 · 单向四开关 DC-DC
+- [schematic-design](skills/schematic-design/SKILL.md) 按功能区设计原理图，核对接线、边界、排版和跨区关系。
+- [pcb-layout](skills/pcb-layout/SKILL.md) 第十版负责分区布局、分类布线、分层检查和局部改版复验。AI 逐段确定路径，禁止自动布线器。
+- [hardware-supervisor](skills/hardware-supervisor/SKILL.md) 独立复查已有工程，保留不合格、待核项及证据。另有 [CLI](skills/easyeda-cli/SKILL.md) 和 [API](skills/easyeda-api/SKILL.md) 两个接口 Skill。
 
-据项目作者说明，本板由 **ChatGPT（OpenAI）** 绘制，作者给出的模型名称为 **ChatGPT 6.3 Astra**。该标注记录原工程的绘制来源，[参赛 Skill 的模型复测](docs/submission.md#模型运行记录)另行记录；示例按厂商归档见[示例目录](examples/README.md)。
+## 快速运行
 
-示例按模型厂商归档：[OpenAI / ChatGPT](examples/OpenAI/README.md) 保存这份绘制来源说明；[DeepSeek](examples/DeepSeek/README.md)、[Google](examples/Google/README.md)、[Alibaba](examples/Alibaba/README.md)、[ByteDance](examples/ByteDance/README.md) 目前只有占位目录，尚无同版实测记录，未计入已验证厂商。
+从 GitHub 克隆或下载 ZIP 并解压。进入仓库根目录，使用 **Python 3.11 或更高版本**。以下离线测试只依赖标准库，运行时无需 EDA、模型密钥或网络。Windows 可使用 `py -3` 代替 `python`。
+
+```shell
+git clone https://github.com/by-elestudio/eda-verify.git
+cd eda-verify
+python examples/OpenAI/ChatGPT/RK3588/verify.py nets
+python examples/OpenAI/ChatGPT/RK3588/verify.py fault
+python examples/OpenAI/ChatGPT/RK3588/verify.py nets
+```
+
+第一次会在 S25 / B61 找到 J24.20 的四个 SHIELD 焊盘。第二次只在内存中模拟错接到 GND，必须同时检出缺失和多出的端点。第三次再次得到零差异。三次命令都应返回 0。
+
+```text
+PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences
+DETECTED RN1 | J24.20 missing on SHIELD, extra on GND; in-memory fault only
+PASS R02 | 132 pins, 135 pads | S25 / B61 / J24.20 -> SHIELD: e48, e49, e50, e51 | 0 differences
+```
+
+### 运行全部样例
+
+```shell
+python examples/OpenAI/ChatGPT/RK3588/verify.py all
+python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py all
+python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py
+python skills/test_examples.py
+```
+
+四条命令预期退出码均为 0。依次得到 R00–R09 和 RN1 的结果、DC-DC 的 4 项检查、3 项故障定位、PCB 教学数据的 5 项诊断复现。[原始运行输出](docs/test-results.json) 保留了命令及环境。
+
+**PASS 表示复现了对应判据。** 例如 R03 必须复现两项电源偏差才会通过，硬件结论仍为 HOLD。R09 比对原生检查存档，离线运行不会启动编辑器。
+
+### 在模型宿主中调用
+
+将 [五个 Skill 目录](skills/README.md) 连同参考文件和脚本放到宿主的技能目录，或在 Codex 等宿主中明确指定对应 `SKILL.md`。在仓库根目录打开会话，使用[固定测试任务](docs/model-task.md)。需要实际连接工程时，另行安装嘉立创 EDA 专业版及相应桥接依赖。
+
+> 只读检查随附的 RK3588 R130 样例。找到 J24.20 的图页、分区和焊盘，运行网络检查、内存故障对照、重新检查。解释刚才的错误和仍需验证的项目，不修改工程。
+
+[OpenAI / Codex 的同版复测](docs/model-openai.md) 与[三段原设计记录](examples/OpenAI/ChatGPT/RK3588/PROCESS.md)分开保存。其他模型厂商仍待同题验证。
+
+## RK3588 · Rev C / R130
+
+[原理图、双面布局、八层铜面和 3D](examples/OpenAI/ChatGPT/RK3588/README.md) · [指标与来源](examples/OpenAI/ChatGPT/RK3588/VERIFICATION.md) · [工程限制](examples/OpenAI/ChatGPT/RK3588/LIMITATIONS.md)
+
+![AUX33 同工况对比](examples/OpenAI/ChatGPT/RK3588/images/verification/drop.png)
+
+公开样例含分区框线、局部端点、单网几何与核验摘录。完整可编辑主板及全量连接表保留在本地。表中“存档”和“汇总”只能校对已有数据。
+
+| 编号 | 从仓库根目录运行 | 验收条件 |
+| --- | --- | --- |
+| R00 | `python examples/OpenAI/ChatGPT/RK3588/verify.py files` | 核对 354 个 Skill 文件与 21 个证据文件的 SHA-256 |
+| R01 | `python examples/OpenAI/ChatGPT/RK3588/verify.py frames` | 重算 31 张电路页、87 个功能区、49 条接缝的框线几何 |
+| R02 | `python examples/OpenAI/ChatGPT/RK3588/verify.py nets` | 比对样例的 132 个逻辑引脚与 135 个物理焊盘，定位 S25 / B61 的 J24.20 |
+| R03 | `python examples/OpenAI/ChatGPT/RK3588/verify.py supervision` | 复算 LIT 130.5 µF 与 NPU 197.2 µF，两项均低于审查门槛，保留 HOLD |
+| R04 | `python examples/OpenAI/ChatGPT/RK3588/verify.py routing` | 复算 DB_DQ14 的 14 个直线段，共 15.893 mm。核对八层汇总数 |
+| R05 | `python examples/OpenAI/ChatGPT/RK3588/verify.py spacing` | 在三版 DDR 数据中复得 0.2110、0.2915、0.2915 mm 的最小铜边距 |
+| R06 | `python examples/OpenAI/ChatGPT/RK3588/verify.py aux` | 核对 AUX33 改版记录，12 个过孔、3 个铜面轮廓，224 条规则保持一致 |
+| R07 | `python examples/OpenAI/ChatGPT/RK3588/verify.py drop` | 重算 U86.1 估算压降相对降幅 48.4%（2.4 A 分配负载） |
+| R08 | `python examples/OpenAI/ChatGPT/RK3588/verify.py impedance` | 复核受控网络可估长度占比 37.16%，保留端到端未核状态 |
+| R09 | `python examples/OpenAI/ChatGPT/RK3588/verify.py gates` | 核对原工程、独立副本、解压副本的存档 DRC 均为 0 |
+| RN1 | `python examples/OpenAI/ChatGPT/RK3588/verify.py fault` | 仅在内存改接 J24.20，预期 SHIELD 缺少、GND 多出同一端点 |
+
+## 四开关 DC-DC · 便于上手的双层板
+
+据项目作者说明，本板由 **ChatGPT（OpenAI）** 绘制，作者给出的模型名称为 **ChatGPT 6.3 Astra**。该标注记录原工程的绘制来源，[参赛 Skill 的模型复测](docs/compatibility.md)另行记录，示例按厂商归档见[示例目录](examples/README.md)。
 
 | [正面装配渲染](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/front.png) | [背面装配渲染](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/preview/back.png) |
 | :---: | :---: |
@@ -22,24 +89,11 @@
 
 REV A.2 采用 STM32F103C8T6，原理图划分为 9 个功能区，PCB 为双层双面装配。100 V 输入、75 V / 3 A 输出是设计目标。**高压、非隔离，未完成实板验证，仅供设计评审。** [案例说明](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md)列出了项目来源、图纸索引、测试边界及已知格式问题。
 
-## 安装与运行
+[可编辑入口](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A.eprj3) · [五页图册](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A-REV-A2.pdf) · [矢量原理图](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/Schematic-REV-A2.pdf) · [初次检查记录](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)
 
-1. 安装 Python 3.10 或更高版本。检查脚本仅使用标准库，不需安装第三方包。已在 Windows 和 Python 3.11.1 下验证。
-2. 克隆仓库，或从 GitHub 下载 ZIP 并解压。当前为开发期私有仓库，访问需要仓库权限。使用 ZIP 时在解压后的仓库根目录打开终端，跳过下面前两行。
-3. 在仓库根目录运行。Windows 如使用 Python 启动器，可将 `python` 换成 `py -3`。
+打开可编辑副本时保留 `sch/`、`pcb/` 和 `panel/` 的相对位置。
 
-```shell
-git clone https://github.com/by-elestudio/eda-verify.git
-cd eda-verify
-python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/check.py all
-python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py
-```
-
-正常情况下第一条 Python 命令输出四行 `PASS`，第二条输出三行 `DETECTED` 和 `PASS: 3/3 injected changes detected on temporary copies`。两条命令均应返回退出码 0。第二条的 `DETECTED` 行会引用被测程序的 `FAIL` 诊断，表示故意引入的错误已被识别。
-
-**要看可编辑工程**，请在完整目录的副本中，用嘉立创 EDA 专业版打开 [DCDC_100V_75V_3A.eprj3](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/DCDC_100V_75V_3A.eprj3)。请保留旁边的 `sch/`、`pcb/` 和 `panel/`。离线测试不需要启动编辑器。
-
-## 三个可单独运行的测试案例
+### 三个可独立执行的案例
 
 三项使用同一块板的不同工程数据。另有文件完整性检查和三个故障对照。原始工程不会被脚本改写。
 
@@ -57,15 +111,11 @@ python examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/test_faults.py
 - 原工程留存的 [DRC 记录](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)显示 8 组违规数均为 0。[本次 CLI 格式检查](examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/format-validate.json)仍报告 PCB 文件有 4 个错误、2 个警告。两项检查范围不同，原始文件保持不变。
 - 静态回归只验证与该设计快照的一致性。它不证明电路功能、物理导通、绝缘和温升符合目标。
 
-## 项目目标与交付进度
 
-| 目标 | 本版可以验证的内容 | 后续验收 |
-| --- | --- | --- |
-| 原理图分区与跨区整合 | 比对框、标题、器件原点和网名 | 独立推导接线、完整图面复核 |
-| PCB 分区布局与分类走线 | 对照器件面别、分层线长、过孔和覆铜统计 | 验证布局、通道、跨层回流和逐段执行过程 |
-| 独立监管与局部修正 | 临时副本上检测三类差异 | 授权修改、回读、邻区复验及回退 |
-| 多模型兼容 | 已记录 ChatGPT（OpenAI）的绘制来源，其余四家为占位目录；尚缺 Skill 复测记录 | 固定同一提交及输入，记录厂商、模型版本、命令和实际输出 |
+## 项目边界
 
-完整的判定标准、证据及缺口见[目标验收表](ACCEPTANCE.md)。[参赛说明与复现记录](docs/submission.md)列出模型验证及演示视频的交付要求。
+NeView 正在开发。
 
-[赛事官网](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [官方 FAQ](https://oshwhub.com/article/article_lmhssouw) · [开发历史](https://github.com/by-elestudio/eda-verify/commits/main/)
+[参赛清单](docs/submission.md) · [提交历史](https://github.com/by-elestudio/eda-verify/commits/main/) · [接口来源和依赖](skills/README.md) · [赛事活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+
+本仓库公开供查看与复测。自研代码尚未指定开源许可证。第三方文件按各自的声明处理。

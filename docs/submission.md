@@ -1,55 +1,24 @@
 # 参赛说明与复现记录
 
-[项目首页](../README.md) · [目标验收表](../ACCEPTANCE.md) · [赛事官网](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [官方 FAQ](https://oshwhub.com/article/article_lmhssouw)
+[项目首页](../README.md) · [目标验收表](../ACCEPTANCE.md) · [开发历史](https://github.com/by-elestudio/eda-verify/commits/main/) · [赛事官网](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 
-## 提交前检查
+作品形态为 AI Agent 赛道的 Skill 组合，宿主使用 Codex。主交付为三个自研 Skill 的规则、脚本和示例，另附两个嘉立创 EDA 接口目录。两个工程服务于同一个参赛项目。
 
-以主办方最新活动页为准。下面记录当前交付进度，勾选仅表示相应材料已经入库。
+## 交付清单
 
-- [x] 中文 README，含统一参赛话题、安装步骤、运行命令和预期结果。
-- [x] 立项目标验收表，分别记录可以复现的内容和待补证据。
-- [x] 提供同一工程的分区、端点、分层三项离线案例及三种故障对照。
-- [x] 5 个参赛 Skill 目录已入库（[索引、依赖与调用示例](../skills/README.md)），包含 `SKILL.md`、规则文件和配套脚本；尚缺在 REV A.2 案例上实际运行这些 Skill 的记录。当前可复跑的实测记录只有离线检查。
-- [ ] 至少一家模型厂商在同一版项目上完成实测，提供命令、模型名称、版本、输入与输出证据。
-- [ ] 发布演示视频，确认简介或话题包含统一参赛话题，评审期间可以观看。
-- [ ] 核对已有工程、依赖、第三方材料和公开授权，保留真实的开发记录。确认发布范围后再将仓库转为公开。
-- [ ] 在活动页正式提交可访问的仓库链接和演示视频。公开仓库本身不会代替活动页提交。
-
-## 参赛作品与运行环境
-
-本项目以 **Agent Skill** 形式参加 AI Agent 赛道。Codex 等平台是运行 Skill 的宿主，无需另行开发独立 Agent，也无需上传宿主源码、模型权重或个人凭据。仓库需包含复现参赛功能所需的自研内容。第三方工具列明来源、版本和安装方法。
-
-## 已运行的离线测试
-
-输入为 REV A.2 的嘉立创 EDA 工程。使用 Windows、Python 3.11.1 和标准库执行[复现命令](../README.md#安装与运行)。[原始命令与结果](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/offline-run.json)记录每条命令的退出码，以及检查时的脚本和输入表 SHA-256；其中 `command` 字段保留目录重排前的路径。
-
-用嘉立创 EDA 专业版 4.1.126 单独执行了[严格文件校验](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/format-validate.json)。编辑器 DRC 数据来自 [2026-12-18 的原项目复核摘录](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/evidence/review-2026-12-18.json)。工程的原始形成时间与入库时间分别保留，离线测试记录不计为模型运行记录。
+- [x] 中文 [README](../README.md) 含统一参赛话题、安装、命令和预期输出。
+- [x] 五个 Skill 的[来源、依赖](../skills/README.md)和[文件快照](../skills/snapshot.json)。
+- [x] 两块板的[测试案例](../examples/README.md)、受控故障和[实际结果](test-results.json)。
+- [x] RK3588 [历史记录](../examples/OpenAI/ChatGPT/RK3588/PROCESS.md)、原理图、八层图纸、双面布局、3D 视图及[限制](../examples/OpenAI/ChatGPT/RK3588/LIMITATIONS.md)。
+- [x] 一家厂商的同版工具调用与判读记录，适用范围见下节。
+- [ ] 在提交版本上再次核对报名页面保存的立项原文、来源声明、允许对外展示的范围和仓库匿名访问。
+- [ ] 录制或剪辑真实的输入、操作及异常处理，发布评审期间可访问的视频。简介或话题须包含 `#嘉立创EDA AI生态热身赛`。
+- [ ] 在[活动页面](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)正式提交仓库和视频链接，保存提交成功记录。
 
 ## 模型运行记录
 
-**原工程绘制来源**　作者说明[首块四开关 DC-DC 板](../examples/OpenAI/ChatGPT/DCDC_100V_75V_3A/README.md#绘制来源)由 **ChatGPT（OpenAI）** 绘制，作者给出的绘制模型名称为 ChatGPT 6.3 Astra。这里沿用作者给出的名称，尚未通过原始运行记录核实正式模型标识。
+[OpenAI 测试](model-openai.md)附[同一任务](model-task.md)、模型版本和[实际输出](model-openai.json)。多厂商验证作为可选的兼容性扩展，详见[复测判据](compatibility.md)。同一厂商的多个会话只记录一次厂商归属。
 
-**参赛 Skill 复测**　当前具备完整复现记录的厂商数为 **0**。首板绘制说明、目录占位和离线 Python 测试均不计入该数。已建立 OpenAI、DeepSeek、Google、Alibaba、ByteDance 五个厂商目录；优先复测 OpenAI 和 DeepSeek。
+## 复现边界
 
-示例已按厂商归档至[示例目录总览](../examples/README.md)：OpenAI / ChatGPT 目前只有绘制来源说明，DeepSeek、Google、Alibaba、ByteDance 为占位目录。占位目录和绘制来源均不计入已验证厂商数。
-
-每次验证先记录 `git rev-parse HEAD` 的结果，固定相同的输入、任务、权限和通过条件。建议按以下表格记录每次运行，附去除密钥、个人路径和隐私信息后的原始日志。模型不支持的操作应注明限制。
-
-| 字段 | 应保存的内容 |
-| --- | --- |
-| 运行环境 | 日期、操作系统、宿主及版本、嘉立创 EDA 版本、项目提交 SHA |
-| 模型身份 | 厂商、模型完整名称、版本或快照标识，无法取得时如实注明 |
-| 运行方式 | 安装步骤、实际命令、原始提示词、输入工程及哈希 |
-| 预期与结果 | T01、T02、T03 逐项预期、实际观察、差异、证据位置和结论 |
-| 异常处理 | 对照样本、错误位置、是否获准修改、复验结果、遗留问题 |
-
-可用同一份只读任务开始测试。下面是测试输入，未附带任何已通过的模型结论。
-
-> 在工程副本中识别 B1 至 B9 的功能框及成员。对照端点表查出 SWDIO 连接的全部引脚。分别汇总顶层和底层走线，并解释文件记录与编辑器回读数量差异。逐项写出原始证据、未覆盖范围与结论。不要修改工程。
-
-## 演示视频建议
-
-1. 先介绍工程师要复查的具体问题，再展示打开工程和读取分区、网络、走线的真实过程。
-2. 录制正常样本与异常样本的同一项检查。例如展示 SWDIO 端点变化后，如何定位 J3.2 以及受影响的两条网。
-3. 对照验收表演示已实现的功能、真实运行命令和主要限制。明确区分历史工程数据、当前程序输出与模型实际操作。
-4. 在发布话题或简介中完整保留 `#嘉立创EDA AI生态热身赛`。确认链接可访问后再填入提交材料。
+仓库公开展示与赛事正式提交是两项独立操作。原始主板工程和会话不随样例分发。测试完整板需持有对应来源文件及编辑器环境。未对自研代码另行指定开源许可证。第三方说明见[技能索引](../skills/README.md)。
