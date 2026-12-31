@@ -1,0 +1,193 @@
+{
+  "source": "demo",
+  "copper_id": "illustration-01:simulated",
+  "binding": {
+    "project_id": "SYNTHETIC",
+    "board_id": "LAB-06",
+    "variant": "demo",
+    "revision": "A",
+    "frame": "top+x+y@O",
+    "stack_id": "hypothetical-S1",
+    "layers": ["L1", "L2", "L3", "L4"]
+  },
+  "snapshot_id": "illustration-01",
+  "unit": "mm",
+  "nets": ["DQ_A", "DQ_B", "DQS_P", "DQS_N", "DQ_C"],
+  "pads": {
+    "U1.B2": {
+      "id": "pad-U1.B2",
+      "net": "DQ_A",
+      "layer": "L1",
+      "at": [0, 10]
+    },
+    "U8.G2": {
+      "id": "pad-U8.G2",
+      "net": "DQ_A",
+      "layer": "L1",
+      "at": [16, 10]
+    },
+    "U1.C2": {
+      "id": "pad-U1.C2",
+      "net": "DQ_B",
+      "layer": "L1",
+      "at": [0, 8]
+    },
+    "U8.H2": {
+      "id": "pad-U8.H2",
+      "net": "DQ_B",
+      "layer": "L1",
+      "at": [16, 8]
+    },
+    "U1.E1": {
+      "id": "pad-U1.E1",
+      "net": "DQS_P",
+      "layer": "L1",
+      "at": [0, 6.23]
+    },
+    "U8.K1": {
+      "id": "pad-U8.K1",
+      "net": "DQS_P",
+      "layer": "L1",
+      "at": [16, 6.23]
+    },
+    "U1.E2": {
+      "id": "pad-U1.E2",
+      "net": "DQS_N",
+      "layer": "L1",
+      "at": [0, 6]
+    },
+    "U8.K2": {
+      "id": "pad-U8.K2",
+      "net": "DQS_N",
+      "layer": "L1",
+      "at": [16, 6]
+    },
+    "U1.F2": {
+      "id": "pad-U1.F2",
+      "net": "DQ_C",
+      "layer": "L1",
+      "at": [0, 4]
+    },
+    "U8.L2": {
+      "id": "pad-U8.L2",
+      "net": "DQ_C",
+      "layer": "L1",
+      "at": [16, 4]
+    }
+  },
+  "objects": {
+    "a1": {
+      "kind": "line",
+      "net": "DQ_A",
+      "layer": "L1",
+      "width": 0.115,
+      "a": [0, 10],
+      "b": [4, 10]
+    },
+    "v1": {
+      "kind": "via",
+      "net": "DQ_A",
+      "at": [4, 10],
+      "diameter": 0.4,
+      "drill": 0.2,
+      "span": ["L1", "L4"]
+    },
+    "a2": {
+      "kind": "line",
+      "net": "DQ_A",
+      "layer": "L3",
+      "width": 0.105,
+      "a": [10, 10],
+      "b": [4, 10]
+    },
+    "v2": {
+      "kind": "via",
+      "net": "DQ_A",
+      "at": [10, 10],
+      "diameter": 0.4,
+      "drill": 0.2,
+      "span": ["L1", "L4"]
+    },
+    "a3": {
+      "kind": "line",
+      "net": "DQ_A",
+      "layer": "L1",
+      "width": 0.115,
+      "a": [10, 10],
+      "b": [16, 10]
+    },
+    "b1": {
+      "kind": "line",
+      "net": "DQ_B",
+      "layer": "L1",
+      "width": 0.15,
+      "a": [0, 8],
+      "b": [4, 8]
+    },
+    "b2": {
+      "kind": "line",
+      "net": "DQ_B",
+      "layer": "L1",
+      "width": 0.106,
+      "a": [4, 8],
+      "b": [8, 8]
+    },
+    "b3": {
+      "kind": "line",
+      "net": "DQ_B",
+      "layer": "L1",
+      "width": 0.15,
+      "a": [8, 8],
+      "b": [12, 8]
+    },
+    "b4": {
+      "kind": "line",
+      "net": "DQ_B",
+      "layer": "L1",
+      "width": 0.095,
+      "a": [12, 8],
+      "b": [16, 8]
+    },
+    "d1P": {
+      "kind": "line",
+      "net": "DQS_P",
+      "layer": "L1",
+      "width": 0.1,
+      "a": [0, 6.23],
+      "b": [16, 6.23]
+    },
+    "d1N": {
+      "kind": "line",
+      "net": "DQS_N",
+      "layer": "L1",
+      "width": 0.1,
+      "a": [0, 6],
+      "b": [16, 6]
+    },
+    "c1": {
+      "kind": "line",
+      "net": "DQ_C",
+      "layer": "L1",
+      "width": 0.115,
+      "a": [0, 4],
+      "b": [5, 4]
+    },
+    "c2": {
+      "kind": "line",
+      "net": "DQ_C",
+      "layer": "L1",
+      "width": 0.115,
+      "a": [5, 4],
+      "b": [8, 4]
+    },
+    "c3": {
+      "kind": "line",
+      "net": "DQ_C",
+      "layer": "L1",
+      "width": 0.115,
+      "a": [8, 4],
+      "b": [16, 4]
+    }
+  },
+  "incomplete": []
+}

@@ -1,0 +1,15 @@
+{
+  "board_sha256": "2ce32a6d73cfe2bd50ca4ae6ffdbf33ffd175ff9d3a68f5b1a33ebe2bf9bb869",
+  "snapshot_id": "illustration-01",
+  "scope": "模拟 DQ_B，检查 L1 直段和两端图元，所有限值为演算假设",
+  "runs": {
+    "B": {"net": "DQ_B", "layer": "L1", "start": [0,8], "end": [16,8], "ids": ["b1","b2","b3","b4"]}
+  },
+  "pins": {
+    "U1.C2": {"net": "DQ_B", "layer": "L1", "ids": ["b1"],
+      "land": {"mm": 0.14, "basis": "模拟法向焊盘宽度"},
+      "limit": {"mm": 0.13, "level": "required", "basis": "模拟图元出脚上限，仅本例"}},
+    "U8.H2": {"net": "DQ_B", "layer": "L1", "ids": ["b4"],
+      "land": {"mm": 0.14, "basis": "模拟法向焊盘宽度"}}
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "rules_sha256": "d6b67891a1ea7d7dae07621f61afa9b1e9853f657f94012cb3ad94fa8ac5b088",
+  "board_sha256": "2ce32a6d73cfe2bd50ca4ae6ffdbf33ffd175ff9d3a68f5b1a33ebe2bf9bb869",
+  "copper_current": true,
+  "copper_id": "illustration-01:simulated",
+  "areas": {
+    "top": {
+      "section": "top",
+      "reference": "continuous",
+      "refs": ["L2:GND"],
+      "evidence": "模拟 L2 参考"
+    },
+    "inner": {
+      "section": "inner",
+      "reference": "continuous",
+      "refs": ["L2:GND", "L4:GND"],
+      "evidence": "模拟两侧参考"
+    },
+    "cut": {
+      "section": "top",
+      "reference": "gap",
+      "refs": ["L2:GND"],
+      "evidence": "模拟参考缺口"
+    }
+  },
+  "paths": {
+    "DQ_A": [
+      {
+        "ids": ["a1"],
+        "area": "top",
+        "planned": "A"
+      },
+      {
+        "ids": ["v1"],
+        "to": "L3"
+      },
+      {
+        "ids": ["a2"],
+        "area": "inner",
+        "planned": "B"
+      },
+      {
+        "ids": ["v2"],
+        "to": "L1"
+      },
+      {
+        "ids": ["a3"],
+        "area": "top",
+        "planned": "A"
+      }
+    ],
+    "DQ_B": [
+      {
+        "ids": ["b1"],
+        "area": "top",
+        "planned": "C"
+      },
+      {
+        "ids": ["b2"],
+        "area": "top",
+        "planned": "D"
+      },
+      {
+        "ids": ["b3"],
+        "area": "top",
+        "planned": "C"
+      },
+      {
+        "ids": ["b4"],
+        "area": "top",
+        "planned": "A"
+      }
+    ],
+    "DQS": [
+      {
+        "ids": ["d1P", "d1N"],
+        "area": "top",
+        "planned": "F"
+      }
+    ],
+    "DQ_C": [
+      {
+        "ids": ["c1"],
+        "area": "top",
+        "planned": "A"
+      },
+      {
+        "ids": ["c2"],
+        "area": "cut",
+        "planned": "A"
+      },
+      {
+        "ids": ["c3"],
+        "area": "top",
+        "planned": "A"
+      }
+    ]
+  }
+}

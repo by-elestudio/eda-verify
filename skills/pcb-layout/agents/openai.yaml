@@ -1,4 +1,4 @@
 interface:
-  display_name: "PCB 布局与布线 · V5"
-  short_description: "AI 自主布局与逐段布线，核对 BGA 三级分区、通道冲突与实际回流，禁止自动布线器"
-  default_prompt: "使用 $pcb-layout 只读审查当前 PCB，自主分析布局和走线，遇到复杂 BGA 时核对功能、逃线、层间分区与冲突，禁止自动布线器。"
+  display_name: "PCB 布局与布线 · V10"
+  short_description: "AI 自主布局与逐段布线，按 15 条基础规则执行布线前、中、后检查，禁止自动布线器"
+  default_prompt: "请使用 $pcb-layout 只读审查当前 PCB，按 15 条基础布线规则核对实际走线，由 AI 自主区分违规、可优化处和合理例外，列出证据与复验项，禁止自动布线器。"

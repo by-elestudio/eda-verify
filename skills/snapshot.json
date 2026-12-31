@@ -1,0 +1,43 @@
+{
+  "version": "2026-12-31",
+  "normalization": "UTF-8, CRLF -> LF, sorted relative path",
+  "file_count": 354,
+  "snapshot_sha256": "6281a1875aaef287842c890effdd81b03accc4e6c88b71543861a0ff44b66dec",
+  "skills": [
+    {
+      "name": "schematic-design",
+      "files": 3,
+      "entry_sha256": "2713b700ef31eeaf418bcab3244a35cf1648216984ef36ab031d428482618206",
+      "matches_original_git_entry": true,
+      "tree_sha256": "470693d584082f9bba4545becd0a5c56dddbbd65b2609043c4b3ca16de0a22f2"
+    },
+    {
+      "name": "pcb-layout",
+      "files": 46,
+      "entry_sha256": "1df52a7abf0902e9daeb85ea4c5f1b6a210e94e99ee322d76ebf0c9ebb62e198",
+      "matches_original_git_entry": false,
+      "tree_sha256": "4a110f02c1a61bd8220674b449298c046a77afbdd1baf31b6c35b46cbed79057"
+    },
+    {
+      "name": "hardware-supervisor",
+      "files": 10,
+      "entry_sha256": "60e3b941710368265a52a5bf234147d6a590ebd67bedbc42366575a3eb67fac4",
+      "matches_original_git_entry": true,
+      "tree_sha256": "5c92401f70114d6237165358df3021ae6f859c0d08848eb2cdab05dcfcf1a539"
+    },
+    {
+      "name": "easyeda-cli",
+      "files": 4,
+      "entry_sha256": "14fb0163888f15d7bbbecc347d9eaf789d0dbb951ed399c99b1ef4547be88601",
+      "matches_original_git_entry": true,
+      "tree_sha256": "c895f155aa370b9f7f909b6677a1cc155ab1d1d3bb3404b23634488f4b356d31"
+    },
+    {
+      "name": "easyeda-api",
+      "files": 291,
+      "entry_sha256": "a2593c1f95697efd45265cc8e0b0f79950ae90ee4d33bcc425514131a369dda6",
+      "matches_original_git_entry": true,
+      "tree_sha256": "ab3d124262b19fadc27836098b052b06feb9c87c56e2668861a4e98417435238"
+    }
+  ]
+}

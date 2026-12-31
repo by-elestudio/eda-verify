@@ -1,0 +1,14 @@
+{
+  "source": "demo",
+  "binding": {
+    "project_id": "LAB", "board_id": "DEMO", "variant": "A", "revision": "R1",
+    "bom_id": "B1", "netlist_id": "N1", "stack_id": "L1", "process_id": "FAB1"
+  },
+  "instances": {
+    "U4": {
+      "maker": "Example", "mpn": "PMX-1", "package": "Q-demo", "device_rev": "A",
+      "footprint_id": "DEMO-Q-r3", "mode": "buck-1"
+    }
+  },
+  "documents": {"DS":"A","HG":"B"}
+}

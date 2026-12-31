@@ -1,0 +1,61 @@
+{
+  "format": "pcb-device-rules/1",
+  "source": "demo",
+  "binding": {
+    "project_id": "LAB", "board_id": "DEMO", "variant": "A", "revision": "R1",
+    "bom_id": "B1", "netlist_id": "N1", "stack_id": "L1", "process_id": "FAB1"
+  },
+  "documents": {
+    "DS": {
+      "title": "虚构 PMX 数据手册", "revision": "A", "reference": "demo/manual-A",
+      "coverage": "封装图、引脚表、输入去耦和工作模式", "gaps": []
+    },
+    "HG": {
+      "title": "虚构 PMX 布局指南", "revision": "B", "reference": "demo/guide-B",
+      "coverage": "引脚区域、开关节点和取样", "gaps": ["热孔附录待核"]
+    }
+  },
+  "devices": {
+    "PMX-Q": {
+      "maker": "Example", "mpn": "PMX-1", "package": "Q-demo", "device_rev": "A",
+      "documents": ["DS", "HG"],
+      "rules": {
+        "VIN-C": {
+          "at": {"DS": "图 3 及注 1"}, "phase": ["placement","routing","review"],
+          "level": "preferred", "when": "输入供电启用",
+          "subject": "VIN 与其返回", "rule": "输入电容优先靠近对应引脚",
+          "check": "P13 W12 · 两个开关状态下核对去回路径"
+        },
+        "PIN": {
+          "at": {"DS": "图 2 尺寸 b", "HG": "第 4 节引脚区"},
+          "phase": ["placement","routing","dfm","review"], "level": "required",
+          "when": "本封装外圈引脚接出区", "subject": "引脚根部",
+          "rule": "按本例引脚区的专用上限核查引出宽度",
+          "check": "W01 · 逐脚比对出线、合并铜与开窗"
+        },
+        "SW": {
+          "at": {"HG": "第 5 节图 6"}, "phase": ["placement","routing","review"],
+          "level": "preferred", "when": "通道 1 工作且离开引脚区",
+          "subject": "SW1 至电感前端", "rule": "缩短开关节点并在允许处扩宽",
+          "check": "W02 W12 W18 · 检查瓶颈和耦合范围"
+        },
+        "REMOTE": {
+          "at": {"HG": "第 6 节表 7"}, "phase": ["placement","routing","review"],
+          "level": "required", "when": "远端采样模式", "subject": "SENSE",
+          "rule": "从指定负载端引出检测线", "check": "W12 · 核对取样端点"
+        }
+      }
+    }
+  },
+  "instances": {
+    "U4": {
+      "device": "PMX-Q", "footprint_id": "DEMO-Q-r3", "mode": "buck-1",
+      "bindings": {
+        "VIN-C": {"state": "applies", "pins": ["1","2"], "nets": ["VIN","GND"], "evidence": "模拟网表 N1 及 C4.1/C4.2"},
+        "PIN": {"state": "applies", "pins": [], "nets": [], "evidence": "模拟封装全部外圈接出脚共用，按实物逐脚复核"},
+        "SW": {"state": "applies", "pins": ["3"], "nets": ["SW_A"], "evidence": "模拟 U4.3 到 L1.1"},
+        "REMOTE": {"state": "unknown", "pins": ["4"], "nets": ["FB_A"], "evidence": "模拟模式选择未确认"}
+      }
+    }
+  }
+}

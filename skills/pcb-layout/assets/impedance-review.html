@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PCB · 受控阻抗逐段复核</title>
+<style>
+:root{color-scheme:dark;--bg:#081520;--card:#102331;--fg:#f1f6fc;--m:#abbdcb;--line:#294252;--ok:#67e2cb;--bad:#ff9884;--warn:#ffd17f;--sky:#74d3ff;--purple:#c0b4ff}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1480px;margin:auto;padding:24px 3vw 28px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2vw,31px);letter-spacing:.02em}h2{font-size:20px}
+.head,.bar,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.head{margin-bottom:15px}.muted,small{color:var(--m)}small{font-size:12px}.badge{border:1px solid;border-radius:5px;padding:3px 8px;font-weight:600}
+.demo,.unverified{color:var(--warn)}.failure{color:var(--bad)}.within_model{color:var(--ok)}.gap{color:var(--purple)}
+#identity,#scope,.mono,td,button,.stat b{font-family:Consolas,"Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+#identity{overflow-wrap:anywhere;font-size:13px;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.layout{display:grid;gap:14px;grid-template-columns:minmax(220px,22%) minmax(0,1fr)}aside{align-self:start}
+input,button,select{font:inherit;background:#0a1b27;color:var(--fg);border:1px solid var(--line);padding:7px 10px;border-radius:6px}
+input{width:100%;margin:10px 0}button,select{cursor:pointer}button{width:100%;margin:3px 0;text-align:left;overflow-wrap:anywhere}
+button:hover,button[aria-current=true]{background:#173849;border-color:var(--sky)}#list{max-height:52vh;overflow:auto}
+button b{font:600 15px Consolas,monospace}button span{font-size:12px}#scope{margin:9px 0;font-size:13px}
+#summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 0}
+.stat{border-left:2px solid var(--line);padding-left:10px} .stat b{display:block;font-size:clamp(14px,1.3vw,20px);font-weight:600;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;font:13px Consolas,"Microsoft YaHei",monospace}
+#charts{overflow:auto}figure{margin:0;min-width:620px}figcaption{color:var(--m);font-size:12px}
+.legend{justify-content:flex-start;font-size:12px;margin:7px 0}.legend span:before{display:inline-block;content:"";background:currentColor;width:11px;height:3px;margin:0 5px 4px 0}
+.table{overflow:auto;max-height:43vh}table{width:100%;border-collapse:collapse;font-size:13px}td,th{white-space:nowrap;padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#102331;color:var(--m);font-weight:500}tr:hover,tr.focus{background:#203d4d}
+td:last-child{white-space:normal;min-width:13em;overflow-wrap:anywhere}details{overflow-wrap:anywhere;margin-top:10px;color:var(--m);font-size:13px}
+summary{cursor:pointer;color:var(--fg)}.note{font-size:13px;margin:10px 0;color:var(--m)}#alerts{margin-top:8px;overflow-wrap:anywhere}
+#detailTitle,#pins,#scope{overflow-wrap:anywhere}#detailTitle{max-width:100%}#alerts:empty{display:none}
+@media(max-width:910px){.layout{grid-template-columns:1fr}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));max-height:155px;gap:4px}
+#summary{grid-template-columns:1fr 1fr}.box{padding:12px}main{padding:14px 3vw}}
+@media print{.layout{display:block}aside{display:none}.table{max-height:none}*{print-color-adjust:exact}figure{min-width:0}}
+</style></head>
+<body><main>
+<header class="head"><div><h1>受控阻抗逐段复核</h1><div class="muted" id="identity"></div></div><span class="badge" id="source"></span></header>
+<div class="layout">
+<aside class="box"><div class="bar"><b>路径清单</b><select id="filter" aria-label="筛选检查结果"><option value="">全部</option><option value="failure">有异常</option><option value="unverified">待核</option><option value="within_model">模型内</option></select></div>
+<div id="scope"></div><input id="query" type="search" placeholder="查路径、网络或焊盘" aria-label="查找路径">
+<nav id="list"></nav><div id="alerts"></div><p class="note">已引用的图元仍需检查覆盖区间。清单范围、过渡和真实回流须独立复核。</p></aside>
+<section class="box" id="panel">
+<div class="bar"><h2 id="detailTitle"></h2><span class="badge" id="state"></span></div><p id="pins" class="mono muted"></p>
+<div id="summary"></div>
+<div id="charts"><figure><figcaption>信号走向投影 · mm　仅显示输入中已回读的直段中心线，图中线条不代表铜宽</figcaption>
+<svg id="trace" viewBox="0 0 900 108" role="img" aria-label="实际线段投影"></svg>
+<figcaption id="caption">均匀段标称估算 · Ω</figcaption>
+<svg id="plot" viewBox="0 0 900 225" role="img" aria-label="沿线阻抗估算与缺口"></svg></figure></div>
+<div class="legend"><span class="within_model">区间内</span><span class="failure">异常</span><span class="unverified">待核</span><span class="gap">过渡 / 换层</span><span style="color:var(--sky)">相邻阶跃</span></div>
+<p id="evidence" class="note"></p>
+<div class="table"><table><thead><tr><th>图元 ID</th><th>层</th><th>起止 mm</th><th>线宽 / 对内距 mm</th><th>截面</th><th>估算 Ω</th><th>ΔΩ / Γ</th><th>核对项</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>数据来源与复核依据</summary><div id="basis"></div></details>
+</section></div>
+<p class="note">平面里程不含孔的垂直长度。过孔、焊盘、复杂过渡与未建模区间需专项复核。Γ 仅为单个理想界面的电压反射系数。此图不代表 TDR、实测波形、时序或投板结论。</p>
+</main>
+<script id="data" type="application/json">%%PAYLOAD%%</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent),b=d.binding;
+const labels={failure:'有异常',unverified:'未验证',within_model:'所算子集符合'};
+const fmt=(x,k=3)=>x==null?'—':String(Number(x.toFixed(k)));
+const range=xs=>xs?xs.map(x=>fmt(x)).join(' – '):'—';
+function put(p,t,s,c=''){const el=document.createElement(t);el.textContent=s;el.className=c;p.append(el);return el}
+function svg(p,t,a,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(txt!=null)e.textContent=txt;p.append(e);return e}
+function line(p,x1,y1,x2,y2,stroke='var(--line)',width=1,dash=''){return svg(p,'line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash})}
+function label(p,x,y,s,fill='var(--m)',anchor='middle'){svg(p,'text',{x,y,fill,'text-anchor':anchor},s)}
+const msg={'no exact profile for observed geometry':'缺精确匹配截面','reference gap or unknown return':'参考缺口或回流待核','nominal outside limits':'标称超限','actual profile differs from plan':'与计划截面不符','process range exceeds limits':'制造范围越界','missing environment evidence':'缺环境依据','section layer/reference mismatch':'层或参考不匹配','unpaired interval':'未配对区间','missing or unrouted path':'缺路径或尚未走线','missing target, limits or basis':'待查目标或容差依据','missing or stale final copper evidence':'最终铜面缺证据或已过期','no modelled uniform interval':'无可估均匀段','no approved profiles':'无批准截面','analytic trend only; check with fabricator/solver':'解析模型仅供趋势参考','reconcile unmapped or reused objects, pads and nets':'核对遗漏或复用的图元、焊盘与网络','unmodelled planar interval':'平面区间未建模'};
+const cn=x=>x==='outside the confirmed geometry list'?'不符合已确认的几何清单':msg[x]||x.replace('unapproved profile ','未经批准的截面 ');
+const flag=r=>r.failures.length?'failure':r.gaps.length||!r.ohm||!r.has_limits||r.method==='microstrip'?'unverified':'within_model';
+const color=r=>r.event&&!r.lines.length?'var(--purple)':r.failures.length?'var(--bad)':flag(r)==='unverified'?'var(--warn)':'var(--ok)';
+$('identity').textContent=[b.board_id,b.variant,b.revision,b.stack_id,d.snapshot_id].join('   /   ');
+$('source').textContent=d.demo?'模拟数据 · 不用于生产':d.source+' · 独立回读资料';
+if(d.demo)$('source').classList.add('demo');
+put($('scope'),'div','有估值的路径　'+d.paths_with_estimates+' / '+d.path_count);
+put($('scope'),'div','已引用的图元　'+d.objects_named+' / '+d.objects_total);
+put($('scope'),'div','本次核算　'+labels[d.subset],d.subset);
+for(const s of d.scope_gaps)put($('alerts'),'div',cn(s),'unverified');
+for(const [k,name] of Object.entries({unassigned:'未映射图元',repeated:'重复区间',partial:'区间缺失',extra_pads:'额外焊盘',extra_nets:'额外网络'}))
+  if(d[k].length)put($('alerts'),'div',name+' · '+d[k].join(' / '),'unverified');
+const plot=$('plot'),trace=$('trace');
+function draw(p){
+  trace.replaceChildren();plot.replaceChildren();
+  const xy=p.records.flatMap(r=>r.lines.flatMap(l=>[l.a,l.b]));
+  const box=xy.reduce((a,t)=>[Math.min(a[0],t[0]),Math.max(a[1],t[0]),Math.min(a[2],t[1]),Math.max(a[3],t[1])],[Infinity,-Infinity,Infinity,-Infinity]);
+  const scale=Math.min(760/(box[1]-box[0]||1e-12),72/(box[3]-box[2]||1e-12));
+  const X=x=>450+(x-(box[0]+box[1])/2)*scale,Y=y=>54-(y-(box[2]+box[3])/2)*scale;
+  const total=p.planar_mm[0]||1, vals=[...(p.limits||[]),...(p.extrema||[])];
+  const a=vals.length?Math.min(...vals):0,z=vals.length?Math.max(...vals):1;
+  const pad=Math.max(1,(z-a)*.18),lo=a-pad,hi=z+pad;
+  const x=m=>58+814*m/total,y=v=>184-157*(v-lo)/(hi-lo);
+  if(p.limits)svg(plot,'rect',{x:58,width:814,y:y(p.limits[1]),height:y(p.limits[0])-y(p.limits[1]),fill:'#123f40'});
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;line(plot,58,y(v),872,y(v));label(plot,47,y(v)+4,fmt(v,2),'var(--m)','end')}
+  for(let i=0;i<=8;i++){const m=total*i/8;line(plot,x(m),27,x(m),184);label(plot,x(m),205,fmt(m,2))}
+  if(p.limits)for(const v of p.limits)line(plot,58,y(v),872,y(v),'#60af9f',1,'3 5');
+  for(const t of p.steps)line(plot,x(t.at_mm),y(t.before),x(t.at_mm),y(t.after),'var(--sky)',1.8);
+  for(const r of p.records){
+    const desc=r.ids.join(' / ')+' · '+(r.layer||r.event||'')+' · '+fmt(r.ohm)+' Ω';
+    const add=e=>{svg(e,'title',{},desc);e.style.cursor='pointer';e.onclick=()=>{
+      const row=$('row'+r.index);row.scrollIntoView({block:'nearest'});row.focus({preventScroll:true});
+    }};
+    for(const l of r.lines)add(line(trace,X(l.a[0]),Y(l.a[1]),X(l.b[0]),Y(l.b[1]),color(r),4));
+    const left=x(r.at_mm),right=x(r.end_mm);
+    if(r.ohm!=null)add(line(plot,left,y(r.ohm),right,y(r.ohm),color(r),4));
+    else if(right>left)add(svg(plot,'rect',{x:left,width:right-left,y:27,height:157,fill:'var(--warn)','fill-opacity':.16}));
+    if(r.event||r.boundary)add(line(plot,left,25,left,184,'var(--purple)',2,'4 4'));
+    if(right-left>67)label(plot,(right+left)/2,16,r.ohm?String(r.layer)+'  '+fmt(r.ohm,2):'未建模',color(r));
+  }
+  if(xy.length){
+    const flat=box[3]-box[2]<(box[1]-box[0])*.04;
+    for(const r of p.records){
+      for(const via of r.vias){
+        const cx=X(via.at[0]),cy=Y(via.at[1]);
+        const mark=svg(trace,'circle',{cx,cy,r:5,fill:'var(--card)',stroke:'var(--purple)','stroke-width':2});
+        svg(mark,'title',{},r.ids.join('/')+' · '+via.entry+' → '+via.to);
+        if(flat&&p.event_rows.length<=3&&via.lane===0)label(trace,cx,96,via.entry+' → '+via.to,'var(--purple)');
+      }
+      if(flat&&p.records.length<=8&&r.lines.length){
+        const l=r.lines[0],x1=X(l.a[0]),x2=X(l.b[0]);
+        if(Math.abs(x1-x2)>125)label(trace,(x1+x2)/2,22,l.layer+' · '+fmt(l.width,5)+' mm',color(r));
+      }
+    }
+    for(const pt of [xy[0],xy[xy.length-1]])svg(trace,'circle',{cx:X(pt[0]),cy:Y(pt[1]),r:4,fill:'var(--fg)'});
+  }else label(trace,450,57,'缺少可绘制的直线图元');
+  if(!p.extrema)label(plot,460,110,'无有效截面估值','var(--warn)');
+}
+function show(p){
+  $('panel').hidden=false;
+  $('detailTitle').textContent=p.path;
+  $('state').textContent=labels[p.subset];$('state').className='badge '+p.subset;
+  $('pins').textContent=p.start.join(' / ')+'   →   '+p.end.join(' / ')+'   ·   '+p.nets.join(' / ');
+  $('summary').replaceChildren();
+  const m=p.max_step;
+  for(const [k,v] of [['估算范围 · Ω',range(p.extrema)],['最大相邻 |ΔZ| · Ω',m?fmt(Math.abs(m.delta)):'无已知阶跃'],['估算 / 已知里程 · mm',fmt(p.estimated_mm)+' / '+fmt(p.planar_mm[0])],['已知越限 · mm',fmt(p.out_of_band_mm)]]){
+    const el=put($('summary'),'div','','stat');put(el,'small',k);put(el,'b',v);
+  }
+  $('caption').textContent='均匀段标称估算 · Ω　'+(p.limits?'允许区间 '+range(p.limits)+' Ω':'限值待核')+'　横轴为从起点累计的平面长度 · mm'+(p.nets.length===2?'（沿 P 线）':'');
+  $('evidence').textContent='标称 · '+labels[p.nominal]+'　制造窗口 · '+labels[p.process]+'　线宽变化 '+p.all_width_changes+' 次（直接相邻 '+p.width_changes+' 次）　可比阶跃 '+p.steps.length+' 次　过渡或特殊区间 '+p.event_rows.length+' 处';
+  const tbody=$('rows');tbody.replaceChildren();
+  const steps=new Map(p.steps.map(s=>[s.index,s]));
+  for(const r of p.records){
+    const row=put(tbody,'tr','');row.tabIndex=0;row.id='row'+r.index;
+    row.onfocus=()=>row.classList.add('focus');row.onblur=()=>row.classList.remove('focus');
+    const t=steps.get(r.index),issues=[...r.failures,...r.gaps].map(cn);
+    if(r.event)issues.unshift(r.event==='via'?'换层孔 · 另核过渡':r.event);
+    if(r.boundary)issues.unshift(r.boundary==='bend'?'转角另核':'环境分界');
+    if(r.method==='microstrip')issues.push('仅供初估');
+    if(!r.has_limits)issues.push('限值待核');
+    if(r.window)issues.push('工艺 '+range(r.window)+' Ω');
+    const via=r.vias[0];
+    const values=[r.ids.join(' / '),r.layer||(via?(via.entry||'?')+'→'+(via.to||'?'):'—'),range([r.at_mm,r.end_mm]),
+      r.widths?r.widths.map(w=>fmt(w,6)).join(' / ')+(r.gap!=null?' · '+fmt(r.gap,6):''):'—',
+      r.profile||'—',fmt(r.ohm),t?fmt(t.delta)+' / '+fmt(t.gamma,5):'—',issues.join(' · ')||(p.limits?'标称范围内':'限值待核')];
+    values.forEach((s,i)=>put(row,'td',s,i===5||i===7?flag(r):''));
+  }
+  $('basis').replaceChildren();
+  for(const s of [p.basis,...p.gaps.filter(x=>!x.startsWith('row ')),...p.failures.filter(x=>!x.startsWith('row '))])
+    if(s)put($('basis'),'p',cn(s));
+  for(const k of new Set(p.records.map(r=>r.profile).filter(Boolean))){
+    const model=d.profiles[k];put($('basis'),'p',[k,model.method,model.source,model.window_source].filter(Boolean).join(' · '));
+  }
+  put($('basis'),'p','铜面 · '+(d.copper_id||'未核'));
+  put($('basis'),'p','读回文件 SHA-256 · '+d.board_sha256);
+  draw(p);
+}
+function listing(){
+  const q=$('query').value.trim().toLowerCase(),v=$('filter').value;
+  const paths=d.paths.filter(p=>(!v||p.subset===v)&&[p.path,...p.start,...p.end,...p.nets].join(' ').toLowerCase().includes(q));
+  const list=$('list');list.replaceChildren();
+  for(const p of paths){
+    const item=put(list,'button','');
+    const bar=put(item,'div','','bar');put(bar,'b',p.path);put(bar,'span',labels[p.subset],p.subset);
+    put(item,'small',range(p.extrema)+' Ω · '+fmt(p.planar_mm[0])+' mm');
+    item.onclick=()=>{for(const e of list.children)e.removeAttribute('aria-current');item.setAttribute('aria-current','true');show(p)};
+  }
+  if(paths.length)list.firstElementChild.click();else{put(list,'p','没有匹配的路径','muted');$('panel').hidden=true}
+}
+$('query').oninput=listing;$('filter').onchange=listing;listing();
+</script></body></html>

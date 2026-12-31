@@ -2,7 +2,7 @@
 
 已有 EDA 着色、逐层视图和可靠记录时直接复核。需要把同一球阵按功能、逃线和层间关系切换显示时，可用 [bga_views.py](../scripts/bga_views.py) 和随附的 [离线模板](../assets/bga-review.html)。AI 从已有板图读取球位并准备明确的分组，不要求用户填写模板。只输入已选方案，不用它比较或搜索多条路线。
 
-以 Python 3.10+ 标准库在技能目录运行 `python scripts/bga_views.py board.json plan.json review.html`。输出到授权的工程外新文件，不覆盖已有文件。生成的是可离线打开的 HTML，数据嵌入文件，按工程保密要求保存。工具不访问 EDA、不推断功能、不推荐层或出口、不产生路径或铜。只用已有数据核查并可视化。
+以 Python 3.10+ 标准库在技能目录运行 `python scripts/bga_views.py balls.json zoning.json review.html`。输出到授权的工程外新文件，不覆盖已有文件。生成的是可离线打开的 HTML，数据嵌入文件，按工程保密要求保存。工具不访问 EDA、不推断功能、不推荐层或出口、不产生路径或铜。只用已有数据核查并可视化。
 
 ## 输入一 · 真实球位或标为模拟的片段
 

@@ -1,0 +1,115 @@
+{
+  "demo": true,
+  "binding": {
+    "project_id": "SYNTHETIC",
+    "board_id": "LAB-06",
+    "variant": "demo",
+    "revision": "A",
+    "frame": "top+x+y@O",
+    "stack_id": "hypothetical-S1",
+    "layers": ["L1", "L2", "L3", "L4"]
+  },
+  "sections": {
+    "top": {
+      "layer": "L1",
+      "refs": ["L2:GND"],
+      "details": "演算外层截面，阻焊、铜厚及侧距见假设表 S1。",
+      "source": "虚拟 S1 顶层"
+    },
+    "inner": {
+      "layer": "L3",
+      "refs": ["L2:GND", "L4:GND"],
+      "details": "演算内层截面，双参考。",
+      "source": "虚拟 S1 内层"
+    }
+  },
+  "profiles": {
+    "A": {
+      "section": "top",
+      "widths": [0.115],
+      "method": "example",
+      "ohm": 41.94,
+      "source": "虚构截面数据，仅演示",
+      "window": [40, 43],
+      "window_source": "模拟范围"
+    },
+    "B": {
+      "section": "inner",
+      "widths": [0.105],
+      "method": "example",
+      "ohm": 41.17,
+      "source": "虚构截面数据，仅演示",
+      "window": [39, 43],
+      "window_source": "模拟范围"
+    },
+    "C": {
+      "section": "top",
+      "widths": [0.15],
+      "method": "example",
+      "ohm": 36,
+      "source": "虚构截面数据，仅演示"
+    },
+    "D": {
+      "section": "top",
+      "widths": [0.106],
+      "method": "example",
+      "ohm": 44,
+      "source": "虚构截面数据，仅演示"
+    },
+    "E": {
+      "section": "top",
+      "widths": [0.095],
+      "method": "example",
+      "ohm": 48,
+      "source": "虚构截面数据，仅演示"
+    },
+    "F": {
+      "section": "top",
+      "widths": [0.1, 0.1],
+      "gap": 0.13,
+      "method": "example",
+      "ohm": 80,
+      "source": "虚构截面数据，仅演示",
+      "window": [78, 83],
+      "window_source": "模拟范围"
+    }
+  },
+  "paths": {
+    "DQ_A": {
+      "nets": ["DQ_A"],
+      "start": ["U1.B2"],
+      "end": ["U8.G2"],
+      "target": 40,
+      "limits": [36, 44],
+      "basis": "演示限值",
+      "allowed": ["A", "B"]
+    },
+    "DQ_B": {
+      "nets": ["DQ_B"],
+      "start": ["U1.C2"],
+      "end": ["U8.H2"],
+      "target": 40,
+      "limits": [36, 44],
+      "basis": "演示限值",
+      "allowed": ["A", "C", "D"]
+    },
+    "DQS": {
+      "nets": ["DQS_P", "DQS_N"],
+      "start": ["U1.E1", "U1.E2"],
+      "end": ["U8.K1", "U8.K2"],
+      "target": 80,
+      "limits": [72, 88],
+      "basis": "演示限值",
+      "allowed": ["F"]
+    },
+    "DQ_C": {
+      "nets": ["DQ_C"],
+      "start": ["U1.F2"],
+      "end": ["U8.L2"],
+      "target": 40,
+      "limits": [36, 44],
+      "basis": "演示限值",
+      "allowed": ["A"]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 已指定走线的几何复算
 
+本工具的端点快照与间距结果不能证明真实走线回读或阻抗合格。受控网络另见 [独立采集与逐段核算](impedance-audit.md)。
+
 用 [check_geometry.py](../scripts/check_geometry.py) 对一条**已经逐段确定**的路径做局部复核。Python 3.10+ 标准库。若 python 命令不可用，可用当前环境已有的 Python 3.10+ 解释器完整路径。它只读指定的 JSON，向终端报告长度、连续性错误和给定障碍间距。不能用于生成或筛选路径、试探避障、选孔、打分或自动调参。简单情形可直接测量，无需录入文件。
 
 在技能目录执行 `python scripts/check_geometry.py <计划文件路径>`。用 revision 标识修订，实际对照见下方快照。核对当前版本，统一顶视原点、物理铜层顺序及 mm。输入坐标和尺寸用不超过 12 位小数的十进制数，先核实与编辑器栅格精度一致，去除浮点序列化尾数，不得舍入真实违规以求通过。每次仅检查一条无分支的同网路径。总线、分支、跨器件链分别检查。样例对应 [人工走线](manual-routing.md) 中的上方绕行，坐标仅供演算。
@@ -54,7 +56,7 @@
 }
 ```
 
-将上例作为独立文件的格式参考，计划文件仅新增同结构的 `binding` 对象。用 `python scripts/check_geometry.py plan.json --snapshot board.json` 对照板、变体、快照、坐标基准、修订、单位、物理层序和两端的 ID、网络、可接层及坐标。未提供快照时 `endpoint_check` 为 `unverified_no_snapshot`，只做几何演算。匹配仅证明两份输入相符，无法发现两份文件同时过期或标错。落板前必须从真实目标核对当前端点与邻域，可直接用 EDA，脚本不代替该步骤。
+将上例作为独立文件的格式参考，计划文件仅新增同结构的 `binding` 对象。用 `python scripts/check_geometry.py plan.json --snapshot endpoints.json` 对照板、变体、快照、坐标基准、修订、单位、物理层序和两端的 ID、网络、可接层及坐标。未提供快照时 `endpoint_check` 为 `unverified_no_snapshot`，只做几何演算。匹配仅证明两份输入相符，无法发现两份文件同时过期或标错。落板前必须从真实目标核对当前端点与邻域，可直接用 EDA，脚本不代替该步骤。
 
 ## 输出规模与盲区
 
